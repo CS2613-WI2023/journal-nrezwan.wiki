@@ -610,3 +610,42 @@ One of the best animation libraries that makes staggering follow-through animati
 9. [Anime.js](https://hackr.io/blog/top-javascript-libraries)
 
 10. [Library Introduction](https://www.idtech.com/blog/what-are-libraries-in-coding)
+
+
+# Supported Paradigms
+Functional Programming | Procedural Programming | Object-Oriented Programming
+----------|----------|---------
+
+Functional programming is a paradigm of building computer programs using expressions and functions without mutating state and data. By respecting these restrictions, functional programming aims to write code that is clearer to understand and more bug resistant. This is achieved by avoiding using flow-control statements (for, while, break, continue, goto) which make the code harder to follow. Also, functional programming requires us to write pure, deterministic functions which are less likely to be buggy. Some key things to note:
+
+:four_leaf_clover: **First Class Functions**: A Programming language is considered to have First-Class functions support when it has no restrictions/limits on how functions can be created or used. In general, programming languages impose restrictions on the ways in which computational elements can be manipulated. Elements with the fewest restrictions are said to have first-class status. Some of the “rights and privileges’’ of first-class elements:
+
+:flipper: Can be assigned to regular variables
+
+:flipper: Passed as arguments to functions
+
+:flipper: Returned as results of functions
+
+:flipper: Included in any data structures
+
+
+:four_leaf_clover: **Higher Order Functions**: Functions are considered higher-order functions when they take functions as arguments, (like most Array utilities, .map, .filter, .reduce, .every ) and/or return a function as a result (Exactly like make counter).
+
+:four_leaf_clover: **Closure**: A closure is a function returned by a “parent” function and has access to the parent function’s internal state. Like our previous example of making a counter. Example usage is given below:
+```
+const add = (x) => (y) => x + y
+
+const add5  = add(5)  // add5  = (y) => 5 + y
+const add10 = add(10) // add10 = (y) => 10 + y
+
+add5(1) // 6
+add10(1) // 11
+```
+
+
+**References:**
+----------|
+
+1. [Functional Programming](https://www.toptal.com/javascript/functional-programming-javascript#:~:text=JavaScript-,Functional%20programming%20is%20a%20paradigm%20of%20building%20computer%20programs%20using,understand%20and%20more%20bug%20resistant.)
+
+2. [First Class & Higher Order Functions](https://blog.bitsrc.io/functional-programming-part-1-first-class-functions-791103984dfb)
