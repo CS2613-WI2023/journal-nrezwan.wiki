@@ -689,3 +689,71 @@ console.log(names.hasOwnProperty("mname"));
 2. [First Class & Higher Order Functions](https://blog.bitsrc.io/functional-programming-part-1-first-class-functions-791103984dfb)
 
 3. [Procedural Programming](https://academind.com/tutorials/functional-vs-oop-vs-procedural)
+
+4. [Object Oriented Programming](https://www.geeksforgeeks.org/introduction-object-oriented-programming-javascript/)
+
+
+# Under The Hood
+Pros & Cons | Memory Management | Scripting Language
+----------|----------|---------
+
+### :butterfly: Pros & Cons
+
+There are a lot of pros and cons of using JavaScript. Some of them are given below:
+
+:dragon: **Pros**
+
+* Speed
+* Simplicity
+* Popularity
+* Interoperability
+* Server Load
+* Rich Interface
+* Extended Functionality
+* Versatility
+* Less Overhead
+
+:dragon: **Cons**
+
+* Client-side Security
+* Browser Support
+* Lack of Debugging Facility
+* Single Inheritance
+* Sluggish Bitwise Function
+* Rendering Stopped
+
+### :butterfly: Memory Management
+
+Low-level languages like C, have manual memory management primitives such as `malloc()` and `free()`. In contrast, JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (garbage collection). This automaticity is a potential source of confusion: it can give developers the false impression that they don't need to worry about memory management. Some key notes to consider: 
+
+:shrimp: **Memory Life Cycle**
+
+Regardless of the programming language, the memory life cycle is pretty much always the same:
+
+* Allocate the memory you need
+* Use the allocated memory (read, write)
+* Release the allocated memory when it is not needed anymore
+* The second part is explicit in all languages. The first and last parts are explicit in low-level languages but are mostly implicit in high-level languages like JavaScript.
+
+:baby_bottle: **Value Initialization**: In order to not bother the programmer with allocations, JavaScript will automatically allocate memory when values are initially declared.
+
+:baby_bottle: **Function Calls**: Some function calls result in object allocation.
+
+:baby_bottle: **Function Calls**: Using values basically means reading and writing in allocated memory. This can be done by reading or writing the value of a variable or an object property or even passing an argument to a function.
+
+
+:shrimp: **Release Memory**
+
+The majority of memory management issues occur at this phase. The most difficult aspect of this stage is determining when the allocated memory is no longer needed. Low-level languages require the developer to manually determine at which point in the program the allocated memory is no longer needed and to release it. Some high-level languages, such as JavaScript, utilize a form of automatic memory management known as garbage collection (GC). The purpose of a garbage collector is to monitor memory allocation and determine when a block of allocated memory is no longer needed and reclaim it. This automatic process is an approximation since the general problem of determining whether or not a specific piece of memory is still needed is undecidable.
+
+:shrimp: **Garbage Collection**
+
+As stated above, the general problem of automatically finding whether some memory "is not needed anymore" is undecidable. As a consequence, garbage collectors implement a restriction of a solution to the general problem. This section will explain the concepts that are necessary for understanding the main garbage collection algorithms and their respective limitations.
+
+### :butterfly: Scripting Language
+
+**References:**
+----------|
+
+1. [Pros & Cons](https://data-flair.training/blogs/advantages-disadvantages-javascript/)
+2. [Memory Management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_Management)
