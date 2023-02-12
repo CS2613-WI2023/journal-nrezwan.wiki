@@ -616,6 +616,8 @@ One of the best animation libraries that makes staggering follow-through animati
 Functional Programming | Procedural Programming | Object-Oriented Programming
 ----------|----------|---------
 
+### :duck: Functional Programming 
+
 Functional programming is a paradigm of building computer programs using expressions and functions without mutating state and data. By respecting these restrictions, functional programming aims to write code that is clearer to understand and more bug resistant. This is achieved by avoiding using flow-control statements (for, while, break, continue, goto) which make the code harder to follow. Also, functional programming requires us to write pure, deterministic functions which are less likely to be buggy. Some key things to note:
 
 :four_leaf_clover: **First Class Functions**: A Programming language is considered to have First-Class functions support when it has no restrictions/limits on how functions can be created or used. In general, programming languages impose restrictions on the ways in which computational elements can be manipulated. Elements with the fewest restrictions are said to have first-class status. Some of the “rights and privileges’’ of first-class elements:
@@ -642,6 +644,42 @@ add5(1) // 6
 add10(1) // 11
 ```
 
+### :duck: Procedural Programming
+
+Procedural programming is all about writing "procedures". You could kind of translate this with: "Write down the steps your program should execute in order". Example usage is given below:
+```
+const button = document.querySelector('button');
+
+const doSomething = () => {
+  // do something...
+}
+
+button.addEventListener('click', doSomething);
+```
+In this snippet, we have four steps:
+
+1. Get access to the first <button> element and store it in a constant (button)
+
+2. Define a function doSomething
+
+3. Add an event listener to the button and run doSomething upon a click event
+
+4. Execute any code inside of something
+
+### :duck: Object Oriented Programming
+
+An Object is a unique entity that contains properties and methods. For example “a car” is a real-life Object, which has some characteristics like color, type, model, and horsepower and performs certain actions like driving. The characteristics of an Object are called Properties in Object-Oriented Programming and the actions are called methods. An Object is an instance of a class. Objects are everywhere in JavaScript, almost every element is an Object whether it is a function, array, or string. Example usage is given below:
+```
+let names = {
+    fname: "Dillion",
+    lname: "Megida"
+}
+console.log(names.fname);
+console.log(names.hasOwnProperty("mname"));
+// Expected Output
+// Dillion
+// false
+```
 
 **References:**
 ----------|
@@ -649,3 +687,5 @@ add10(1) // 11
 1. [Functional Programming](https://www.toptal.com/javascript/functional-programming-javascript#:~:text=JavaScript-,Functional%20programming%20is%20a%20paradigm%20of%20building%20computer%20programs%20using,understand%20and%20more%20bug%20resistant.)
 
 2. [First Class & Higher Order Functions](https://blog.bitsrc.io/functional-programming-part-1-first-class-functions-791103984dfb)
+
+3. [Procedural Programming](https://academind.com/tutorials/functional-vs-oop-vs-procedural)
