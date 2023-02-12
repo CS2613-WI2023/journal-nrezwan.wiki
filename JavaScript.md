@@ -492,7 +492,7 @@ Date.UTC() | **Static Method** -> Returns the millisecond representation of the 
 toString() | Returns a string representing the specified Date object.
 
 
-:label: **Math Object**
+:label: **StringObject**
 
 The String object lets you work with a series of characters; it wraps JavaScript's string primitive data type with a number of helper methods. As JavaScript automatically converts between string primitives and String objects, you can call any of the helper methods of the String object on a string primitive. Syntax for creating a `String` object:
 ```
@@ -530,6 +530,47 @@ toString() | Returns a string representing the specified object.
 toUpperCase() | Returns the calling string value converted to uppercase.
 valueOf() | Returns the primitive value of the specified object
 
+### :bell:Data Structures
+
+Data Structures are formats in JavaScript that help access the data in more efficient ways and make modifications when required. There is a whole range of data structures in JavaScript and some of them are discussed below:
+
+:gear: **Linked List:**
+
+A linked list is a linear data structure similar to an array. However, unlike arrays, elements are not stored in a particular memory location or index. Rather each element is a separate object that contains a pointer or a link to the next object in that list. Each element (commonly called nodes) contains two items: the data stored and a link to the next node. Example usage is given below:
+```
+class ListNode {
+    constructor(data) {
+        this.data = data
+        this.next = null                
+    }
+}
+
+let node1 = new ListNode(2)
+let node2 = new ListNode(5)
+node1.next = node2
+
+let list = new LinkedList(node1)
+```
+
+:gear: **Binary Search Tree:**
+
+Binary search tree, as shown in its name, is an ordered tree data structure. Every parent nodes has at most two children, every node to the left of a parent node is always less than the parent and every node to the right of the parent node is always greater than the parent. Example usage is given below:
+```
+class Node {
+  constructor(value){
+      this.value = value
+      this.left = null
+      this.right = null
+  }
+}
+
+class BinarySeachTree {
+      constructor(){
+        this.root = null
+      }
+}
+```
+
 **References:**
 ----------|
 
@@ -542,3 +583,7 @@ valueOf() | Returns the primitive value of the specified object
 4. [Date Object](https://www.tutorialspoint.com/javascript/javascript_date_object.htm)
 
 5. [String Object](https://www.tutorialspoint.com/javascript/javascript_strings_object.htm)
+
+6. [Linked List](https://www.freecodecamp.org/news/implementing-a-linked-list-in-javascript/)
+
+7. [Binary Search Tree](https://medium.com/swlh/binary-search-tree-in-javascript-31cb74d8263b)
