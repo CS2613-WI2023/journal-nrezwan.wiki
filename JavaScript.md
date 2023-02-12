@@ -752,8 +752,16 @@ As stated above, the general problem of automatically finding whether some memor
 
 ### :butterfly: Scripting Language
 
+A scripting language is a programming language that is interpreted. It is translated into machine code when the code is run, rather than beforehand. Scripting languages are often used for short scripts over full computer programs. JavaScript, Python, and Ruby are all examples of scripting languages. All scripting languages are programming languages, but not all programming languages are scripting languages. Scripting languages, in essence, are a series of commands that are able to be executed without the need for compiling. Scripting languages employ a sophisticated technique to bring codes to a runtime environment. They use a program known as an interpreter to translate commands and are directly interpreted from source code, not requiring a compilation step. Other programming languages might need a compiler for the purpose of translating commands into machine code before they are able to execute those commands. In key ways, scripting languages are created for specific runtime environments and they are able to automate some level of code implementation. Scripting languages are pretty much modernizations of a system that previously made use of compilers to interpret inputs. There are two types of scripting languages. Server-side scripting language and client-side scripting language.
+
 **References:**
 ----------|
 
 1. [Pros & Cons](https://data-flair.training/blogs/advantages-disadvantages-javascript/)
 2. [Memory Management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_Management)
+3. [Scripting Language](https://www.engati.com/glossary/scripting-language#:~:text=A%20scripting%20language%20is%20a,all%20examples%20of%20scripting%20languages.)
+
+
+# Conclusion
+
+JavaScript is a high-level, dynamically typed, interpreted programming language that is widely used in web development to create interactive and dynamic web pages. It is an essential tool for front-end web development and is supported by all major browsers. JavaScript can also be used on the server side using technologies such as Node.js, making it a versatile language that can be used for both client-side and server-side programming. Additionally, JavaScript has a large and active community of developers who create and maintain a plethora of libraries and frameworks that simplify and streamline the development process. Overall, JavaScript is an important language that every web developer should learn
