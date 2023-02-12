@@ -286,8 +286,8 @@ A JavaScript name must begin with:
 * _A letter (A-Z or a-z)_
 * _A dollar sign ($)_
 * _Or an underscore (_)_
-Subsequent characters may be letters, digits, underscores, or dollar signs. Some examples are `await`, `break`, `finally`, `continue` etc.
 
+Subsequent characters may be letters, digits, underscores, or dollar signs. Some examples are `await`, `break`, `finally`, `continue` etc.
 
 **References:**
 ----------|
