@@ -127,11 +127,12 @@ Operator    |    Explanation
 --------------- | ---------------
 *&* | AND
 *-* |  NOT 
- | |  OR
 *^* | XOR  
  *<<* | Left shift 
  *>>* | Right shift 
  *>>>* | Unsigned Right shift 
+
+JavaScript also uses another bitwise operator called Or `|`.
 
 *Example of `Bitwise operator`:*
 ```
@@ -139,7 +140,7 @@ Operator    |    Explanation
 let x = 12; 
 let y = 25; 
 
-console.log(a & b);
+console.log(x & y);
 
 Output:- 8
 ```
