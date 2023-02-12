@@ -1,6 +1,12 @@
 # Introduction
 
-JavaScript is a high-level, interpreted programming language that is commonly used for web development. It can interact with CSS and HTML to add dynamic behavior to web pages. There are also more advanced server side versions of JavaScript such as Node.js, which allow you to add more functionality to a website. JavaScript and Java are similar in some ways like the syntax but fundamentally different in some others like concept and design. JavaScript was invented by Brendan Eich in 1995, and became an ECMA standard in 1997. ECMA-262 is the official name of the standard. ECMAScript is the official name of the language.
+JavaScript is a high-level, interpreted programming language that is commonly used for web development. It can interact with CSS and HTML to add dynamic behavior to web pages. There are also more advanced server side versions of JavaScript such as Node.js, which allow you to add more functionality to a website. JavaScript and Java are similar in some ways like the syntax but fundamentally different in some others like concept and design. JavaScript was invented by Brendan Eich in 1995, and became an ECMA standard in 1997. ECMA-262 is the official name of the standard. ECMAScript is the official name of the language. JavaScript is an Object Oriented Programming (OOP) language. A programming language can be called *object-oriented* if it provides four basic capabilities: 
+
+- [ ] *Encapsulation* -> the capability to store related information, whether data or methods, together in an object.
+- [ ] *Aggregation* −> the capability to store one object inside another object.
+- [ ] *Inheritance* −> the capability of a class to rely upon another class (or number of classes) for some of its properties and methods.
+- [ ] *Polymorphism* −> the capability to write one function or method that works in a variety of different ways.
+
 
 **References:**
 ----------|
@@ -8,6 +14,8 @@ JavaScript is a high-level, interpreted programming language that is commonly us
 1. [Introduction](https://www.w3schools.com/js/js_intro.asp)
 
 2. [Java Vs. JavaScript](https://blog.hubspot.com/website/java-vs.-javascript#:~:text=Both%20languages%20use%20a%20C,uses%20Java%2Dlike%20naming%20conventions.)
+
+3. [OOP](https://www.tutorialspoint.com/javascript/javascript_objects.htm)
 
 # Syntax And Semantics
 Values | Operators | Comments | Data Types | Expressions | Keywords | Identifiers
@@ -303,3 +311,234 @@ Subsequent characters may be letters, digits, underscores, or dollar signs. Some
 4. [Operators](https://www.w3schools.com/js/js_operators.asp)
 
 5. [Keywords](https://www.programiz.com/javascript/keywords-identifiers)
+
+
+# Data Structures & Libraries
+Functions | Objects | Data Structures | Libraries 
+----------|----------|---------|---------
+
+### :bell:Functions
+
+Functions in JavaScript is designed to perform a particular task. It is executed when something call it. It is defined with the `function` keyword, followed by a `name`, followed by parentheses `()`. Function names can contain letters, digits, underscores, and dollar signs (same rules as variables). The parentheses may include parameter names separated by commas: **(parameter1, parameter2, ...)**. The code to be executed, by the function, is placed inside curly brackets: `{}`. This code is executed when something **invokes** or calls it. Function stops executing when JavaScript reaches a `return` statement. Example usage of function is given below:
+
+```
+function toCelsius(fahrenheit) {
+  return (5/9) * (fahrenheit-32);
+}
+
+// Calling a function
+console.log(toCelsius(95));
+
+```
+Users can use JavaScript functions in a lot of ways. Some of them are given below:
+
+:book: **Function Constructor:**
+
+JavaScript built-in function constructor called `Function()` creates a new function object. This is often used to create more than one object with same values. Example usage is given below: 
+```
+function Car(name, model) {
+this.name = name;
+this.model = model;
+}
+
+//Car Object called BMW created.
+var car1 = new Car("BMW",'i8');
+
+//Car Object called Honda created.
+var car2 = new Car("Honda",'Civic');
+
+```
+
+:book: **Function Expression:**
+
+Function can be also be used and created by a function expression. The function expression does not need a name and can be stored in a variable. This type of function is known as a Anonymous Function since it does not need a name. Example usage is given below:
+```
+const square = function (number) {
+  return number * number;
+};
+const x = square(4);
+```
+
+:book: **Function Hoisting:**
+
+JavaScript interpreter hoists function declaration to the top of the current scope so calling a function before it has been declared will work. It is important to note that hoisting applies only to variable declarations and to function declarations but not with function expressions. Example usage is given below:
+```
+//This will work
+console.log(square(5));
+
+function square(n) {
+  return n * n;
+}
+
+//This will not work
+console.log(square);
+
+const square = function (n) {
+  return n * n;
+};
+```
+
+:book: **Self-Invoking Functions:**
+
+A self-invoking expression is invoked automatically, without being called. Function expressions will execute automatically if the expression is followed by `()`. You cannot self-invoke a function declaration and need to add parentheses to indicate is as a function expression. Example usage is given below:
+```
+(function () {
+  let x = "Hello!!";  // This function will invoke itself
+})();
+```
+
+### :bell:Objects
+There are 8 datatypes in JavaScript and 7 of those are **primitive ** because they can only store one type of value. In contrast, objects are used to store keyed collections of various data and more complex entities. Objects are composed of attributes. If an attribute contains a function, it is considered to be a method of the object, otherwise the attribute is considered a property.
+
+**Object Property**
+
+Object properties can be any of the three primitive data types, or any of the abstract data types, such as another object. Object properties are usually variables that are used internally in the object's methods, but can also be globally visible variables that are used throughout the page. Syntax for adding a property to an object: 
+```
+objectName.objectProperty = propertyValue;
+```
+
+Example usage is given below:
+
+```
+//The following code gets the document title using the "title" property of the document object.
+var str = document.title;
+```
+**Object Method**
+
+Methods are the functions that let the object do something or let something be done to it. There is a small difference between a function and a method – at a function is a standalone unit of statements and a method is attached to an object and can be referenced by the `this` keyword. Methods are useful for everything from displaying the contents of the object to the screen to performing complex mathematical operations on a group of local properties and parameters. Example usage is given below:
+
+```
+//This is a simple example to show how to use the write() method of document object to write any content on the document.
+document.write("This is test");
+```
+
+:microphone:Some Different Types of Objects in JavaScript:
+
+:label: **Arrays Object**
+
+The Array object lets you store multiple values in a single variable. It stores a fixed-size sequential collection of elements of the same type. An array is used to store a collection of data, but it is often more useful to think of an array as a collection of variables of the same type. Syntax to create an array object: 
+```
+var fruits = new Array( "apple", "orange", "mango" );
+```
+The Array parameter is a list of strings or integers. When you specify a single numeric parameter with the Array constructor, you specify the initial length of the array. The maximum length allowed for an array is 4,294,967,295. Syntax:
+```
+var fruits = [ "apple", "orange", "mango" ];
+```
+
+The list of the properties of Array Object along with their description are given below:
+Property | Description    
+--------------- | ---------------
+Constructor | Returns a reference to the array function that created the object
+Index | The property represents the zero-based index of the match in the string
+Input | The property represents the zero-based index of the match in the string
+Length | Reflects the number of elements in an array
+Prototype | The prototype property allows you to add properties and methods to an object
+
+The Array Object also uses a list of methods. They are given below with their description:
+
+Method| Description    
+--------------- | ---------------
+concat() | Returns a new array comprised of this array joined with other array(s) and/or value(s).
+every() | Returns true if every element in this array satisfies the provided testing function.
+filter() | Creates a new array with all of the elements of this array for which the provided filtering function returns true.
+forEach() | Calls a function for each element in the array.
+indexOf() | Returns the first (least) index of an element within the array equal to the specified value, or -1 if none is found.
+join() | Joins all elements of an array into a string
+lastIndexOf() | Returns the last (greatest) index of an element within the array equal to the specified value, or -1 if none is found
+map() | Creates a new array with the results of calling a provided function on every element in this array
+pop() | Removes the last element from an array and returns that element.
+push() | Adds one or more elements to the end of an array and returns the new length of the array.
+reduce() | Apply a function simultaneously against two values of the array (from left-to-right) as to reduce it to a single value.
+reduceRight() | Apply a function simultaneously against two values of the array (from right-to-left) as to reduce it to a single value.
+reverse() | Reverses the order of the elements of an array -- the first becomes the last, and the last becomes the first.
+shift() | Removes the first element from an array and returns that element.
+slice() | Extracts a section of an array and returns a new array.
+some() | Returns true if at least one element in this array satisfies the provided testing function.
+toSource() | Represents the source code of an object
+sort() | Sorts the elements of an array
+splice() | Adds and/or removes elements from an array
+toString() | Returns a string representing the array and its elements.
+unshift() | Adds one or more elements to the front of an array and returns the new length of the array.
+
+
+:label: **Date Object** 
+
+The Date object is a datatype built into the JavaScript language. Date objects are created with the `new Date( )`. Once a Date object is created, a number of methods allow you to operate on it. Most methods simply allow you to get and set the year, month, day, hour, minute, second, and millisecond fields of the object, using either local time or UTC (universal, or GMT) time. The ECMAScript standard requires the Date object to be able to represent any date and time, to millisecond precision, within 100 million days before or after 1/1/1970. This is a range of plus or minus 273,785 years, so JavaScript can represent date and time till the year 275755. The following syntax cam be used to create a **Date** object with `Date()` constructor.
+```
+new Date( )
+new Date(milliseconds)
+new Date(datestring)
+new Date(year,month,date[,hour,minute,second,millisecond ])
+```
+
+The list of the properties of Date Object along with their description are given below:
+Property | Description
+--------------- | ---------------
+Constructor | Specifies the function that creates an object's prototype.
+Prototype | The prototype property allows you to add properties and methods to an object.
+
+There are a total of 47 methods that can be used with **Date** object. Some of the methods are given below:
+
+Method| Description    
+--------------- | ---------------
+Date() | Returns today's date and time
+getDate() |  Returns the day of the month for the specified date according to local time.
+getDay() |  Returns the day of the week for the specified date according to local time.
+getHours() | Returns the hour in the specified date according to local time.
+getMonth() | Returns the month in the specified date according to local time.
+valueOf() | Returns the primitive value of a Date object.
+Date.parse() | **Static Method** -> Parses a string representation of a date and time and returns the internal millisecond representation of that date.
+Date.UTC() | **Static Method** -> Returns the millisecond representation of the specified UTC date and time.
+toString() | Returns a string representing the specified Date object.
+
+
+:label: **Math Object**
+
+The String object lets you work with a series of characters; it wraps JavaScript's string primitive data type with a number of helper methods. As JavaScript automatically converts between string primitives and String objects, you can call any of the helper methods of the String object on a string primitive. Syntax for creating a `String` object:
+```
+var val = new String(string);
+```
+
+The list of the properties of String Object along with their description are given below:
+Property | Description
+--------------- | ---------------
+Constructor | Returns a reference to the String function that created the object.
+Length | Returns the length of the string.
+Prototype | The prototype property allows you to add properties and methods to an object.
+
+The **String** Object also uses a list of methods. They are given below with their description:
+
+Method| Description    
+--------------- | ---------------
+charAt() | Returns the character at the specified index.
+charCodeAt() | Returns a number indicating the Unicode value of the character at the given index.
+concat() | Combines the text of two strings and returns a new string.
+indexOf() | Returns the index within the calling String object of the first occurrence of the specified value, or -1 if not found.
+lastIndexOf() | Returns the index within the calling String object of the last occurrence of the specified value, or -1 if not found.
+localeCompare() | Returns a number indicating whether a reference string comes before or after or is the same as the given string in sort order.
+match() | Used to match a regular expression against a string.
+replace() | Used to find a match between a regular expression and a string, and to replace the matched substring with a new substring.
+search() | Executes the search for a match between a regular expression and a specified string.
+slice() | Extracts a section of a string and returns a new string.
+split() | Splits a String object into an array of strings by separating the string into substrings.
+substr() | Returns the characters in a string beginning at the specified location through the specified number of characters.
+substring() | Returns the characters in a string between two indexes into the string.
+toLocaleLowerCase() | The characters within a string are converted to lower case while respecting the current locale.
+toLocaleUpperCase() | The characters within a string are converted to upper case while respecting the current locale.
+toLowerCase() | Returns the calling string value converted to lower case.
+toString() | Returns a string representing the specified object.
+toUpperCase() | Returns the calling string value converted to uppercase.
+valueOf() | Returns the primitive value of the specified object
+
+**References:**
+----------|
+
+1. [Functions](https://www.w3schools.com/js/js_function_definition.asp#:~:text=Self%2DInvoking%20Functions&text=A%20self%2Dinvoking%20expression%20is,self%2Dinvoke%20a%20function%20declaration.)
+
+2. [Objects](https://www.tutorialspoint.com/javascript/javascript_objects.htm)
+
+3. [Array Object](https://www.tutorialspoint.com/javascript/javascript_arrays_object.htm#:~:text=The%20Array%20object%20lets%20you,variables%20of%20the%20same%20type.)
+
+4. [Date Object](https://www.tutorialspoint.com/javascript/javascript_date_object.htm)
+
+5. [String Object](https://www.tutorialspoint.com/javascript/javascript_strings_object.htm)
