@@ -125,13 +125,13 @@ typeof size;        // returns "number"
 
 Operator    |    Explanation    
 --------------- | ---------------
-& | AND
-- |  NOT 
-| |  OR
-^ | XOR  
-<< | Left shift 
->> | Right shift 
->>> | Unsigned Right shift 
+*&* | AND
+*-* |  NOT 
+ | |  OR
+*^* | XOR  
+ *<<* | Left shift 
+ *>>* | Right shift 
+ *>>>* | Unsigned Right shift 
 
 *Example of `Bitwise operator`:*
 ```
