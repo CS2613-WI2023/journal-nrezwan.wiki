@@ -93,13 +93,15 @@ Less Than or Equal To | <=
 Ternary Operator | ?
 
 JavaScript also uses Logical operators for comparisons. These are:
-Operator| Description
+Description | Operator
 --------------- | --------------- 
-&& | &&
-Logical Or | "||"
+Logical And | &&
 Logical Not | !
 
-Java Script also have **type operators** and **Bitwise Operators**. A table is given below showing the list of two types of operators:-
+JavaScript also uses another logical operator called Logical Or which is `||`.
+
+
+Java Script have **type operators** and **Bitwise Operators**. The **type operators** are given below:
 
 - **Type Operators**
 
@@ -109,14 +111,12 @@ typeof | Returns the type of a variable
 instanceof|  Returns true if an object is an instance of an object type
 
 
-*Below is an example of `Type Operators`:*
+*Example of `Type Operators`:*
 
 ```
-var myFun = new Function('5 + 2');
-var shape = 'round';
-var size = 1;
+var shape = 'circle';
+var size = 3;
 
-typeof myFun;       // returns "function"
 typeof shape;       // returns "string"
 typeof size;        // returns "number"
 ```
@@ -125,32 +125,21 @@ typeof size;        // returns "number"
 
 Operator    |    Explanation    
 --------------- | ---------------
-*&* | AND
-*-* |  NOT 
- | |  OR
-*^* | XOR  
- *<<* | Zero fill left shift 
- *>>* | Signed right shift 
- *>>>* | Zero fill right shift 
+& | AND
+- |  NOT 
+| |  OR
+^ | XOR  
+<< | Left shift 
+>> | Right shift 
+>>> | Unsigned Right shift 
 
-*Below is an example of `Bitwise operator`:*
+*Example of `Bitwise operator`:*
 ```
-// bitwise AND operator example
-let a = 12; 
-let  b = 25; 
+// Bitwise AND operator example:
+let x = 12; 
+let y = 25; 
 
-result = a & b; 
-console.log(result);
+console.log(a & b);
 
 Output:- 8
-///////////////////////
-
-// bitwise OR operator example
-let a = 12; 
-let  b = 25; 
-
-result = a | b; 
-console.log(result);
-
-output:- 29
 ```
