@@ -1,14 +1,10 @@
 # Introduction
-
+Racket is a versatile programming language that incorporates aspects of the Scheme dialect of `Lisp`. Its primary purpose is to serve as a platform for designing and implementing programming languages. The Racket platform includes an implementation of the Racket language and the `DrRacket` integrated development environment (_IDE_) written in Racket. One of the key features of Racket is its powerful macro system, which allows for the creation of embedded and domain-specific languages, custom language constructs such as classes or modules, and distinct dialects of Racket with varying semantics. In addition, Racket includes both **bytecode** and **JIT** compilers. The bytecode compiler generates an internal bytecode format that is executed by the Racket virtual machine, while the JIT compiler converts bytecode to machine code during runtime. Racket differs significantly from other object-oriented languages like **JAVA**, **Python**, and **JavaScript** in terms of syntax and semantics.
 
 **References:**
 ----------|
 
-1. [Introduction]
-
-2. [Java Vs. JavaScript]
-
-3. [OOP]
+1. [Introduction](https://en.wikipedia.org/wiki/Racket_(programming_language))
 
 # Syntax And Semantics
 Values | Operators | Comments | Data Types | Expressions | Keywords | Identifiers
