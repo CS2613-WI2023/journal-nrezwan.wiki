@@ -7,18 +7,133 @@ Racket is a versatile programming language that incorporates aspects of the Sche
 1. [Introduction](https://en.wikipedia.org/wiki/Racket_(programming_language))
 
 # Syntax And Semantics
-Values | Operators | Comments | Data Types | Expressions | Keywords | Identifiers
-----------|----------|---------|---------|---------|---------|---------
 
-## Values
+Variables | Operators | Data Types | Comments 
+----------|----------|---------|---------
+
+## :bulb:Variables:bulb:
+To declare a variable we don't have to mention a data type. We just have to use the keyword `define`. And to assign a value to the variable we just have to follow this format:-  `(define variable_Name <value>)`.
+*An appropriate example is given below:-*
+
+```Racket
+(define name "unknown")
+
+(define result 50)
+```
+
+## :bulb:Operators:bulb:
+
+Racket also have operators like Arithmetic operators, Boolean operators, Numbers etc.
+
+*Below some explanations are given about different operators:-*
+ 
+* **Numbers**
+
+type    |    Example    
+--------------- | ---------------
+Integer | 420
+Binary | #b1101
+Octal | #o234
+Hexadecimal | #xFF02
+Real | 3.25
+Rational | 1/2
+Complex | 1+2i
+
+* **Arithmetic**
+
+Operator    |    Explanation    
+--------------- | ---------------
+(+ 1 2) | Addition
+(- 4 2) | Subtraction
+(expt 2 3) | Exponential
+(quotient 10 5) | Quotient
+(remainder 7 3) | Remainder
 
 
-## Operators
+* **Boolean**
 
+Operator    |    Explanation    
+--------------- | ---------------
+True | #t
+False | #f
 
-## Comments 
+*An example code of operators is given below :-*
+```Racket
+(+ 1 3) ; result 1+3=4
 
-## Data Types
+(not #t) ; =>#f means false
+
+```
+ 
+## :bulb:Data Types:bulb:
+
+In racket there are couple of Built-In Data types. From those we are going to describe some of the most used and important data types.
+* **Strings:**
+
+> A string is a fixed-length array of characters. It prints using double quotes, where double quote and backslash characters within the string are escaped with backslashes. Other common string escapes are supported, including \n for a linefeed, \r for a carriage return, octal escapes using \ followed by up to three octal digits, and hexadecimal escapes with \u (up to four digits). Unprintable characters in a string are normally shown with \u when the string is printed. We can also connect two strings using **append**.
+
+*An example code is given below :-*
+```Racket
+"Apple" ; Output= Apple
+
+(display " \"Hello\" world")  ; Output= "Hello" world
+
+(string-append "Hello " "world!") ; => "Hello world!"
+```
+* **Pairs & Lists:**
+
+> A pair joins two arbitrary values. The cons procedure constructs pairs, and the car and cdr procedures extract the first and second elements of the pair, respectively. The pair? predicate recognizes pairs. Some pairs print by wrapping parentheses around the printed forms of the two pair elements, putting a **<'>** at the beginning and a . between the elements.
+*An example code is given below :-*
+```Racket
+(cons 1 2)
+'(1 . 2)
+
+> (car (cons 1 2))
+1
+
+> (cdr (cons 1 2))
+2
+
+> (pair? (cons 1 2))
+#t
+
+```
+
+* **Boolean:**
+
+> *Racket* has two distinguished constants to represent ***boolean*** values: #t for true and #f for false. Uppercase #T and #F are parsed as the same values, but the lowercase forms are preferred. The `boolean?` procedure recognizes the two ***boolean*** constants. In the result of a test expression for ***if***, ***cond***, ***and***, ***or*** etc. However, any value other than `#f` counts as *true*.
+
+*An example code is given below :-*
+```Racket
+> (= 2 (+ 1 1))
+#t               ; true
+
+> (boolean? #t)
+#t               ; true
+
+> (boolean? #f)
+#f               ; false
+```
+
+## :bulb:Comments:bulb:
+
+In general, you want to make your code as legible as possible. Because people have to understand your code, you should add comments in clear English to your code. In Racket you can do this using semicolons. Any text that appears after a semicolon on a line will be a comment and Racket will not evaluate that text. We use semi-colon `;` for single line comment and for block of comments we use hash `#|` `#|` . The comments can also be nested using hash.
+1. Single line comment using `;`.
+2. Block of comments using `#| ...Comments... #|`   
+
+*An example code is given below :-*
+```Racket
+(define name "Jahid")  ; name = jahid (This is a comment)
+#| the name variable 
+  has the string "jahid" (This is a block of comments)
+     #|
+        This way comment can be nested.
+     |#
+|#
+
+```
+
+***
 
 
 **References:**
