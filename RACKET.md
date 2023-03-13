@@ -215,7 +215,48 @@ There are different types of Queues:-
 
 
 ### :bell: Libraries
+In Racket, a library is a module declaration that can be used by multiple programs. These libraries are organized into collections, which are added through packages using the package manager (which operates outside of the Racket core). The package manager configures the Racket run-time system through collection links files.
 
+* **#lang racket:**
+Libraries within collections are accessed using lib paths or symbolic shorthands, as demonstrated in the following example. The code imports the "getinfo.rkt" library module from the "setup" collection, and the "cards.rkt" library module from the "cards" subcollection of the "games" collection. The syntax for importing these modules may vary depending on the specific program and its configuration:
+
+```Racket
+#lang racket
+
+(require (lib "getinfo.rkt" "setup"))
+(require (lib "cards.rkt" "games" "cards"))
+
+```
+
+
+* **#lang slideshow:**
+Racket's slideshow library is a built-in library that provides a simple and flexible way to create slideshows for presentations. The library provides various tools for creating slides, such as adding text, images, and code snippets.
+
+Here's an example of how to create a simple slideshow using Racket's slideshow library:
+
+```Racket
+#lang slideshow
+
+(define slide-title
+  (h1 "My First Slideshow"))
+
+(define slide1
+  (h1 "Slide 1")
+  (p "This is the content of slide 1."))
+
+(define slide2
+  (h1 "Slide 2")
+  (p "This is the content of slide 2."))
+
+(define slide3
+  (h1 "Slide 3")
+  (p "This is the content of slide 3."))
+
+(slide
+ #:title slide-title
+ #:content (list slide1 slide2 slide3))
+
+```
 
 ### :bell: Vector 
 A `vector` is an ordered collection of values that can be accessed using an **index**, and is designed to optimize random access. Vectors come in both **immutable** and **mutable** forms, but their size is always fixed. You can create a basic mutable vector using the vector function. To retrieve a value from a vector, you can use the vector-ref function, and to change a value in a vector, you can use vector-set. Additionally, vectors and lists can be converted to each other using the `vector->list` and `list->vector` functions.
