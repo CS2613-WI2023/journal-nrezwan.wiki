@@ -157,27 +157,68 @@ In general, you want to make your code as legible as possible. Because people ha
 
 
 # Data Structures & Libraries
-Functions | Objects | Data Structures | Libraries 
+Hash Tables | Queues | Libraries | Vector 
 ----------|----------|---------|---------
 
-### :bell: Functions
+### :bell: Hash Tables 
+* A hash table is a data structure that maps keys to values, where the values can be of any data type.
+> This means that a hash table allows you to associate a set of keys with a corresponding set of values, which can be used to represent complex relationships between data.
+
+* A hash table can be mutable or immutable.
+> A mutable hash table allows values to be added, deleted, or updated after it is created, while an immutable hash table is fixed and cannot be modified.
+* An immutable hash table is created with the hash function.
+> The hash function is used to create an immutable hash table that cannot be modified after it is created.
+* A mutable hash table is created with the make-hash function, and can then be modified using the hash-set function.
+> The make-hash function is used to create a mutable hash table, which can be modified by adding, deleting, or updating key-value pairs using the hash-set function.
+* To retrieve a value from a hash table, you can use the hash-ref function.
+> The hash-ref function is used to retrieve the value associated with a specific key in a hash table.
+* The hash function creates an immutable hash table that cannot be modified after it is created.
+> Once an immutable hash table is created using the hash function, its contents cannot be changed.
+* The make-hash function creates a mutable hash table that can be modified using the hash-set function.
+> A mutable hash table created using make-hash can be modified by adding, deleting, or updating key-value pairs using the hash-set function.
+* The hash-set function is used to add, delete, or update key-value pairs in a hash table.
+> The hash-set function allows you to modify the contents of a mutable hash table by adding new key-value pairs, deleting existing ones, or updating the values associated with specific keys.
+
+```Racket
+(define mht (make-hash))
+(hash-set! mht 'foo "bar")
+(hash-ref mht 'foo)          ; "bar"
+(hash-set! mht 'foo 50)
+(hash-ref mht 'foo)          ; 50
+
+```
+
+### :bell: Queues
 
 
 
-### :bell: Objects
+### :bell: Libraries
 
 
+### :bell: Vector 
+A `vector` is an ordered collection of values that can be accessed using an **index**, and is designed to optimize random access. Vectors come in both **immutable** and **mutable** forms, but their size is always fixed. You can create a basic mutable vector using the vector function. To retrieve a value from a vector, you can use the vector-ref function, and to change a value in a vector, you can use vector-set. Additionally, vectors and lists can be converted to each other using the `vector->list` and `list->vector` functions.
 
-### :bell: Data Structures
+```Racket
+(define vec (vector 'sym "str" 42))
+vec                         ; '#(sym "str" 42)
+(vector-ref vec 0)          ; 'sym
+(vector-ref vec 1)          ; "str"
+(vector-ref vec 2)          ; 42
+(vector-set! vec 0 'foo)
+(vector-set! vec 1 "bar")
+vec                         ; '#(foo "bar" 42)
+(vector-set! vec 1 25)
+vec                         ; '#(foo 25 42)
 
-
-### :bell: Libraries 
-
+```
 
 **References:**
 ----------|
 
-1. [Functions](https://www.w3schools.com/js/js_function_definition.asp#:~:text=Self%2DInvoking%20Functions&text=A%20self%2Dinvoking%20expression%20is,self%2Dinvoke%20a%20function%20declaration.)
+1. [Hash Table](https://docs.racket-lang.org/reference/hashtables.html)
+2. [Queues]
+3. [Libraries]
+4. [Vector](https://docs.racket-lang.org/reference/vectors.html)
 
 
 # Supported Paradigms
