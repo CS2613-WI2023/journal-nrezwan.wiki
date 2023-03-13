@@ -344,10 +344,10 @@ Terminology
 * `Actual Parameters` : The arguments provided when calling a function.
 * `Formal Parameters` : The values that a function takes in as its parameters or arguments.
 
-*** Pass by value**
+* **Pass by value**
 > Passing by value means creating a copy of the values of the actual parameter and passing it to the function call. The two values are independent, and any changes made to the callee's parameter will not affect the values in the caller.
 
-*** Pass by reference**
+* **Pass by reference**
 > Passing by reference means passing a reference to the same argument from the callee to the caller. Since they reference the same address in memory, any modifications made in the callee will affect the values in the caller.
 
 **References:**
