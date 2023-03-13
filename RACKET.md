@@ -189,7 +189,29 @@ Hash Tables | Queues | Libraries | Vector
 ```
 
 ### :bell: Queues
+A `queue` is nothing but a **FIFO data structure**.
+A sample of the queue format 
+`(queue elements_to_add)`
 
+```Racket
+Another example of Queue:
+(queue 1 2 3 4 5) ;this queue has a head of 1 and tail of 5
+```
+
+```Racket
+;Adding items to a queue
+(enqueue 6 (queue 1 2 3 4 5)) ;this adds 6 at the end, and updates the tail to 6
+```
+
+There are different types of Queues:- 
+* Banker's Queue
+> In computer science, a queue follows the principle of first-in-first-out (FIFO) data structure. The Banker's Queue is a specific type of queue that is created using the Banker's method. This particular queue is optimized to provide an amortized running time of O(1) for head, tail, and enqueue operations. To achieve this level of efficiency, the data structure implements techniques such as lazy evaluation and memoization. Moreover, the Banker's Queue uses Streams for its internal lazy evaluation mechanism.
+
+* Implicit Queue
+> In computer science, a type of queue that implements the Implicit Recursive Slowdown technique is optimized to provide an amortized running time of O(1) for the head, tail, and enqueue operations. This technique combines the principles of laziness and the Recursive Slow-Down technique that was developed by Kaplan and Tarjan in their paper titled "Persistent Lists with Catenation via Recursive Slow-Down".
+
+* Physicist's Queue
+> The Physicist's Queue is a specific type of amortized queue that is obtained using the Physicist's method. This queue is optimized to provide an amortized running time of O(1) for head, tail, and enqueue operations. To achieve this level of efficiency, the Physicist's Queue uses techniques such as lazy evaluation and memoization.
 
 
 ### :bell: Libraries
@@ -216,8 +238,8 @@ vec                         ; '#(foo 25 42)
 ----------|
 
 1. [Hash Table](https://docs.racket-lang.org/reference/hashtables.html)
-2. [Queues]
-3. [Libraries]
+2. [Queues](https://docs.racket-lang.org/functional-data-structures/Queues.html#%28part._phy-que%29)
+3. [Libraries](https://docs.racket-lang.org/reference/collects.html)
 4. [Vector](https://docs.racket-lang.org/reference/vectors.html)
 
 
