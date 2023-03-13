@@ -359,26 +359,83 @@ Terminology
 
 
 # Under The Hood
-Pros & Cons | Memory Management | Scripting Language
+Memory Allocation | Memory Management | Pros & Cons
 ----------|----------|---------
 
-### :butterfly: Pros & Cons
+## :butterfly: Memory Allocation
+* Racket allocates memory dynamically, which means that memory is allocated and released as needed during program execution
+* Memory is allocated in units called cells, which are typically `8 bytes` in size.
+* Racket uses a `heap-based memory allocation` system, where objects are allocated on the heap.
+* Racket provides several memory allocation functions, including `make-vector`, which allocates memory for a `vector object`, and `make-string`, which allocates memory for a string object.
+* Racket provides several functions that can be used to manage memory allocation, including `malloc`, which allocates memory using the underlying C memory allocation functions, and `free`, which releases memory that was allocated using `malloc`.
 
+## :butterfly: Memory Management
+* Racket uses garbage collection to manage memory. _**Garbage collection**_ is a form of automatic memory management that frees up memory that is no longer needed by the program.
+* Racket uses a generational garbage collector that divides the heap into different generations based on the age of the objects.
+* Racket provides several functions that allow the programmer to control the garbage collector, including `gc`, which manually triggers _**garbage collection**_, and _**collect-garbage**_, which can be used to tune the garbage collector's behavior.
+* Racket provides several different garbage collector options that can be tuned based on the needs of the program. These options include _**generational collection**_, _**incremental collection**_, and _**parallel collection**_.
+* Racket's garbage collector uses a `stop-the-world algorithm`, which means that the program is paused while garbage collection takes place.
 
-### :butterfly: Memory Management
+## :butterfly: Pros & Cons
 
+### Pros:
 
-### :butterfly: Scripting Language
+1. **Expressive:** Racket is a powerful language that allows for expressive and concise code, making it well-suited for rapid prototyping and experimentation.
 
+2. **Versatile:** Racket supports a wide range of programming paradigms, including functional, object-oriented, and logic programming, making it a versatile language that can be used for a variety of tasks.
+
+3. **Great community and ecosystem:** Racket has an active and supportive community, and a large library of third-party packages and tools.
+
+4. **Interactive development environment:** Racket provides an integrated development environment (IDE) that includes an interactive interpreter, a debugger, and a code editor, making it easy to develop and test code.
+
+5. **Good documentation:** Racket has excellent documentation, with a detailed reference manual and a large collection of tutorials and examples.
+
+### Cons:
+
+1. **Limited adoption:** Racket is not as widely used as some other programming languages, which means that finding developers with Racket experience can be challenging.
+
+2. **Learning curve:** Racket's powerful features and versatility can make it a challenging language to learn, especially for beginners.
+
+3. **Performance:** While Racket is a highly expressive language, its performance may not be as good as some other languages, especially for computationally intensive tasks.
+
+4. **Syntax can be complex:** Racket's syntax can be complex and difficult to read, especially for those unfamiliar with Lisp-style languages.
+
+5. **Limited corporate support:** Racket is primarily maintained by the academic community, which means that it may not have the same level of corporate support as some other programming languages.
 
 
 **References:**
 ----------|
 
-1. [Pros & Cons](https://data-flair.training/blogs/advantages-disadvantages-javascript/)
+1. [Memory Allocation](https://docs.racket-lang.org/inside/im_memoryalloc.html)
+2. [Memory Management](https://docs.racket-lang.org/reference/memory.html)
+3. [Pros & Cons](https://www.reddit.com/r/learnprogramming/comments/4acjzt/pros_and_cons_of_racket/)
+4. [Pros & Cons](https://www.quora.com/What-are-the-pros-and-cons-of-learning-Racket-as-a-first-programming-language)
 
 
 
 # Conclusion
 
+Racket is a versatile language that can be used for a variety of applications, but it is particularly well-suited for the following use cases:
 
+Education: 
+> Racket is widely used in academic settings for teaching computer science concepts, particularly those related to functional programming and programming language design.
+
+Research: 
+> Racket is used by researchers to develop and prototype new programming languages and language features.
+
+Web development: 
+> Racket has web development frameworks such as Racket Web Server and Unfiltered that can be used to build web applications.
+
+Numerical computing: 
+> Racket has built-in support for numerical computing, and it also supports third-party libraries like math and plot for scientific computing.
+
+Game development: 
+> Racket has game development libraries like 2htdp and pict3d that can be used to create games.
+
+Overall, while Racket may not be as widely used as some other programming languages, it offers a unique set of features and tools that make it well-suited for certain applications, particularly in academic and research settings.
+
+**References:**
+----------|
+
+1. [Who uses Racket](https://www.reddit.com/r/Racket/comments/747xv4/who_uses_racket_for_real_work_and_what_kind_of/)
+2. [Use of Racket](https://www.quora.com/What-is-the-language-Racket-used-for)
