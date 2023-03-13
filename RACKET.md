@@ -11,17 +11,16 @@ Racket is a versatile programming language that incorporates aspects of the Sche
 Variables | Operators | Data Types | Comments 
 ----------|----------|---------|---------
 
-## :bulb:Variables:bulb:
+## :bellhop_bell:Variables
 To declare a variable we don't have to mention a data type. We just have to use the keyword `define`. And to assign a value to the variable we just have to follow this format:-  `(define variable_Name <value>)`.
-*An appropriate example is given below:-*
 
 ```Racket
-(define name "unknown")
+(define name "Nazmus")
 
-(define result 50)
+(define age 22)
 ```
 
-## :bulb:Operators:bulb:
+## :bellhop_bell:Operators
 
 Racket also have operators like Arithmetic operators, Boolean operators, Numbers etc.
 
@@ -31,23 +30,23 @@ Racket also have operators like Arithmetic operators, Boolean operators, Numbers
 
 type    |    Example    
 --------------- | ---------------
-Integer | 420
-Binary | #b1101
-Octal | #o234
-Hexadecimal | #xFF02
-Real | 3.25
-Rational | 1/2
+Integer | 23
+Binary | #b1111
+Octal | #o345
+Hexadecimal | #xF023
+Real | 4.67
+Rational | 7/8
 Complex | 1+2i
 
 * **Arithmetic**
 
 Operator    |    Explanation    
 --------------- | ---------------
-(+ 1 2) | Addition
-(- 4 2) | Subtraction
-(expt 2 3) | Exponential
-(quotient 10 5) | Quotient
-(remainder 7 3) | Remainder
+(+ 4 5) | Addition
+(- 4 5) | Subtraction
+(expt 4 5) | Exponential
+(quotient 15 3) | Quotient
+(remainder 26 3) | Remainder
 
 
 * **Boolean**
@@ -57,22 +56,21 @@ Operator    |    Explanation
 True | #t
 False | #f
 
-*An example code of operators is given below :-*
+*Some code:*
 ```Racket
-(+ 1 3) ; result 1+3=4
+(+ 4 5) ; result 9
 
-(not #t) ; =>#f means false
+(not #f) ; => Its true
 
 ```
  
-## :bulb:Data Types:bulb:
+## :bellhop_bell:Data Types
 
 In racket there are couple of Built-In Data types. From those we are going to describe some of the most used and important data types.
 * **Strings:**
 
 > A string is a fixed-length array of characters. It prints using double quotes, where double quote and backslash characters within the string are escaped with backslashes. Other common string escapes are supported, including \n for a linefeed, \r for a carriage return, octal escapes using \ followed by up to three octal digits, and hexadecimal escapes with \u (up to four digits). Unprintable characters in a string are normally shown with \u when the string is printed. We can also connect two strings using **append**.
 
-*An example code is given below :-*
 ```Racket
 "Apple" ; Output= Apple
 
@@ -83,18 +81,18 @@ In racket there are couple of Built-In Data types. From those we are going to de
 * **Pairs & Lists:**
 
 > A pair joins two arbitrary values. The cons procedure constructs pairs, and the car and cdr procedures extract the first and second elements of the pair, respectively. The pair? predicate recognizes pairs. Some pairs print by wrapping parentheses around the printed forms of the two pair elements, putting a **<'>** at the beginning and a . between the elements.
-*An example code is given below :-*
+
 ```Racket
 (cons 1 2)
 '(1 . 2)
 
-> (car (cons 1 2))
-1
+> (car (cons 4 5))
+4
 
-> (cdr (cons 1 2))
-2
+> (cdr (cons 4 5))
+5
 
-> (pair? (cons 1 2))
+> (pair? (cons 3 4))
 #t
 
 ```
@@ -103,7 +101,6 @@ In racket there are couple of Built-In Data types. From those we are going to de
 
 > *Racket* has two distinguished constants to represent ***boolean*** values: #t for true and #f for false. Uppercase #T and #F are parsed as the same values, but the lowercase forms are preferred. The `boolean?` procedure recognizes the two ***boolean*** constants. In the result of a test expression for ***if***, ***cond***, ***and***, ***or*** etc. However, any value other than `#f` counts as *true*.
 
-*An example code is given below :-*
 ```Racket
 > (= 2 (+ 1 1))
 #t               ; true
@@ -115,19 +112,32 @@ In racket there are couple of Built-In Data types. From those we are going to de
 #f               ; false
 ```
 
-## :bulb:Comments:bulb:
+### More on Built-in Data Types
+
+* `String:` A string is an array of characters with a fixed length.
+* `Byte:` A byte is an integer between 0 and 255, inclusive.
+* `Symbol:` A symbol is an indivisible value that looks like an identifier with a single quote (') before it when printed.
+* `Keyword:` A keyword is similar to a symbol, but is printed with a hash (#) before it.
+* `Pair:` A pair is a combination of two values of any type.
+* `Vector:` A vector is an array of fixed length that can contain any type of value.
+* `Hash Table:` A hash table is a data structure that maps keys to values.
+* `Box:` A box is similar to a vector with a single element.
+* `Void:` The void datatype represents a function that takes any argument and returns nothing (#<void>).
+* `Undefined:` Undefined is sometimes used to indicate the result of a reference whose value is not yet available.
+
+## :bellhop_bell:Comments
 
 In general, you want to make your code as legible as possible. Because people have to understand your code, you should add comments in clear English to your code. In Racket you can do this using semicolons. Any text that appears after a semicolon on a line will be a comment and Racket will not evaluate that text. We use semi-colon `;` for single line comment and for block of comments we use hash `#|` `#|` . The comments can also be nested using hash.
 1. Single line comment using `;`.
 2. Block of comments using `#| ...Comments... #|`   
 
-*An example code is given below :-*
+*Single line and block comments:*
 ```Racket
-(define name "Jahid")  ; name = jahid (This is a comment)
-#| the name variable 
-  has the string "jahid" (This is a block of comments)
+(define x "value")  ; x=value (This is a comment)
+#|  This is comment
+  example (This is a block of comments)
      #|
-        This way comment can be nested.
+        Nested Comment
      |#
 |#
 
@@ -140,6 +150,10 @@ In general, you want to make your code as legible as possible. Because people ha
 ----------|
 
 1. [Syntax](https://www.w3schools.com/js/js_syntax.asp)
+2. [Data Types](https://docs.racket-lang.org/reference/data.html)
+3. [Built-in Data Types](https://docs.racket-lang.org/guide/datatypes.html)
+4. [Operators](https://download.racket-lang.org/docs/5.0/html/htdp-langs/beginner-abbr-prim-ops.html)
+5. [Comments](https://docs.racket-lang.org/framework/Comment_Box.html)
 
 
 # Data Structures & Libraries
