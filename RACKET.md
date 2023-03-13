@@ -160,7 +160,7 @@ In general, you want to make your code as legible as possible. Because people ha
 Hash Tables | Queues | Libraries | Vector 
 ----------|----------|---------|---------
 
-### :bell: Hash Tables 
+## :bell: Hash Tables 
 * A hash table is a data structure that maps keys to values, where the values can be of any data type.
 > This means that a hash table allows you to associate a set of keys with a corresponding set of values, which can be used to represent complex relationships between data.
 
@@ -188,7 +188,7 @@ Hash Tables | Queues | Libraries | Vector
 
 ```
 
-### :bell: Queues
+## :bell: Queues
 A `queue` is nothing but a **FIFO data structure**.
 A sample of the queue format 
 `(queue elements_to_add)`
@@ -214,7 +214,7 @@ There are different types of Queues:-
 > The Physicist's Queue is a specific type of amortized queue that is obtained using the Physicist's method. This queue is optimized to provide an amortized running time of O(1) for head, tail, and enqueue operations. To achieve this level of efficiency, the Physicist's Queue uses techniques such as lazy evaluation and memoization.
 
 
-### :bell: Libraries
+## :bell: Libraries
 In Racket, a library is a module declaration that can be used by multiple programs. These libraries are organized into collections, which are added through packages using the package manager (which operates outside of the Racket core). The package manager configures the Racket run-time system through collection links files.
 
 * **#lang racket:**
@@ -258,7 +258,7 @@ Here's an example of how to create a simple slideshow using Racket's slideshow l
 
 ```
 
-### :bell: Vector 
+## :bell: Vector 
 A `vector` is an ordered collection of values that can be accessed using an **index**, and is designed to optimize random access. Vectors come in both **immutable** and **mutable** forms, but their size is always fixed. You can create a basic mutable vector using the vector function. To retrieve a value from a vector, you can use the vector-ref function, and to change a value in a vector, you can use vector-set. Additionally, vectors and lists can be converted to each other using the `vector->list` and `list->vector` functions.
 
 ```Racket
@@ -285,25 +285,77 @@ vec                         ; '#(foo 25 42)
 
 
 # Supported Paradigms
-Functional Programming | Procedural Programming | Object-Oriented Programming
+Functional Programming | Object-Oriented Programming | Pass by Value & Pass by Reference
 ----------|----------|---------
 
-### :duck: Functional Programming 
+## :duck: Functional Programming 
+Functional programming is a programming paradigm that focuses on writing programs using pure functions, which are functions that produce output based only on their input and have no side effects. 
+
+* Functional programming in Racket is the use of higher-order functions, which are functions that can take other functions as arguments or return functions as results. For example, the `map` function is a **higher-order function** that takes a function and a list as arguments and returns a new list obtained by applying the function to each element of the original list.
+
+* Another important feature of functional programming in Racket is the use of immutable data structures, which are data structures that cannot be modified after they are created. In Racket, immutable data structures such as lists and vectors are used extensively, and they are often manipulated using higher-order functions such as `filter`, `foldl`, and `foldr`.
+
+```Racket
+#lang racket
+
+;; Define a function to calculate the factorial of a number
+(define (factorial n)
+  (if (= n 0)
+      1
+      (* n (factorial (- n 1)))))
+
+;; Use the `map` function to calculate the factorials of a list of numbers
+(define numbers '(1 2 3 4 5))
+(define factorials (map factorial numbers))
+
+;; Print out the list of factorials
+(for-each displayln factorials)
+```
 
 
-### :duck: Procedural Programming
+## :duck: Object Oriented Programming
+Object-oriented programming (OOP) is also supported in Racket, although it is not the primary paradigm of the language. In Racket, OOP is implemented using the class keyword, which defines a new `class` and its methods.
+```Racket
+#lang racket
 
+;; Define a class for representing rectangles
+(define rect%
+  (class object%
+    (init width height)
+    (define/public (get-width) width)
+    (define/public (get-height) height)
+    (define/public (area) (* width height))))
 
+;; Create a new rectangle object and call its methods
+(define my-rect (new rect% [width 5] [height 10]))
+(displayln (format "Width: ~a" (send my-rect get-width)))
+(displayln (format "Height: ~a" (send my-rect get-height)))
+(displayln (format "Area: ~a" (send my-rect area)))
+```
+> We define a `rect%` class that represents rectangles. The `init` method is used to initialize the width and height of the rectangle, and the `get-width`, `get-height`, and `area` methods are defined to retrieve the rectangle's width and height, and to calculate its area, respectively.
 
-### :duck: Object Oriented Programming
+## :duck: Pass by Value & Pass by Reference
+Every time a function is invoked, its arguments are either passed by value or by reference within the function.
 
+Terminology
 
+* `Callee` : A function can be invoked or executed by another function, which is known as the caller function.
+* `Caller` : A function that invokes or executes another function is commonly referred to as the callee function.
+* `Actual Parameters` : The arguments provided when calling a function.
+* `Formal Parameters` : The values that a function takes in as its parameters or arguments.
+
+*** Pass by value**
+> Passing by value means creating a copy of the values of the actual parameter and passing it to the function call. The two values are independent, and any changes made to the callee's parameter will not affect the values in the caller.
+
+*** Pass by reference**
+> Passing by reference means passing a reference to the same argument from the callee to the caller. Since they reference the same address in memory, any modifications made in the callee will affect the values in the caller.
 
 **References:**
 ----------|
 
-1. [Functional Programming](https://www.toptal.com/javascript/functional-programming-javascript#:~:text=JavaScript-,Functional%20programming%20is%20a%20paradigm%20of%20building%20computer%20programs%20using,understand%20and%20more%20bug%20resistant.)
-
+1. [Functional Programming](https://bootstrapworld.org/blog/software/FunctionalLanguages.shtml)
+2. [Object-Oriented Programing](https://docs.racket-lang.org/guide/classes.html)
+3. [Pass by Value & Pass by Reference](https://lists.racket-lang.org/users/archive/2014-July/063516.html)
 
 
 # Under The Hood
