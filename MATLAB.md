@@ -95,11 +95,12 @@ x = 17.2319816406394
 ## :gem: Operators
 
 An operator is a symbol that tells the compiler to perform specific mathematical or logical manipulations. MATLAB is designed to operate primarily on whole matrices and arrays. Therefore, operators in MATLAB work both on scalar and non-scalar data. MATLAB allows the following types of elementary operation:
-* :round_pushpin: Arithmetic Operators
-* :round_pushpin: Relational Operators
-* :round_pushpin: Logical Operators
-* :round_pushpin: Bitwise Operations
-* :round_pushpin: Set Operations
+:round_pushpin: Arithmetic Operators
+:round_pushpin: Relational Operators
+:round_pushpin: Logical Operators
+:round_pushpin: Bitwise Operations
+:round_pushpin: Set Operations
+
 Description |    Operator
 --------------- | --------------- 
 Addition | +
