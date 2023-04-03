@@ -23,8 +23,8 @@ MATLAB system consists of five parts. They are:
 1. [MATLAB](https://cimss.ssec.wisc.edu/wxwise/class/aos340/spr00/whatismatlab.htm)
 
 # Syntax And Semantics
-Values | Operators | Comments | Data Types | Expressions | Keywords | Identifiers
-----------|----------|---------|---------|---------|---------|---------
+Values | Operators | Comments | Data Types 
+----------|----------|---------|---------|
 
 ## Values
 
