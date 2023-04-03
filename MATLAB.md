@@ -11,10 +11,10 @@ MATLAB is a high-level programming language for technical computing which integr
 MATLAB system consists of five parts. They are: 
 
 - [ ] *MATLAB Language* -> A high-level matrix/array language with control flow statements, functions, data structures, input/output, and object-oriented programming features which allows "programming in the small" to rapidly create quick and dirty throw-away programs, and "programming in the large" to create complete large and complex application programs.
-- [ ] *MATLAB Working Environment* −> the capability to store one object inside another object.
-- [ ] *Handle Graphics* −> the capability of a class to rely upon another class (or a number of classes) for some of its properties and methods.
-- [ ] *MATLAB Mathematical Function Library* −> the capability to write one function or method that works in a variety of different ways.
-- [ ] *MATLAB API* −> the capability to write one function or method that works in a variety of different ways.
+- [ ] *MATLAB Working Environment* −> Set of tools and facilities that the user uses and it includes facilities for managing the variables in the user workspace and importing and exporting data. It also includes tools for developing, managing, debugging, and profiling M-files, MATLAB's applications.
+- [ ] *Handle Graphics* −> MATLAB graphics system which is high-level commands for two-dimensional and three-dimensional data visualization, image processing, animation, and presentation graphics. It also includes low-level commands that allow the user to fully customize the appearance of graphics as well as to build complete Graphical User Interfaces on the MATLAB applications.
+- [ ] *MATLAB Mathematical Function Library* −> A vast collection of computational algorithms ranging from elementary functions like sum, sine, cosine, and complex arithmetic, to more sophisticated functions like matrix inverse, matrix eigenvalues, Bessel functions, and fast Fourier transforms.
+- [ ] *MATLAB API* −> A library that allows the user to write C and Fortran programs that interact with MATLAB which include facilities for calling routines from MATLAB (dynamic linking), calling MATLAB as a computational engine, and for reading and writing MAT-files.
 
 
 **References:**
