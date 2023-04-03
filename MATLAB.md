@@ -106,17 +106,28 @@ An operator is a symbol that tells the compiler to perform specific mathematical
 
 :round_pushpin: Set Operations
 
+### :pick: Arithmetic Operators
+
+MATLAB allows for two different types of arithmetic operations. They are: 
+* Matrix arithmetic operations
+* Array arithmetic operations
+
+The following table shows the operators used in MATLAB: 
 
 Description |    Operator
 --------------- | --------------- 
 Addition | +
 Subtraction | -
-Multiplication | *
-Exponentiation | ** 
-Division | / 
-Modulus | % 
-Increment | ++
-Decrement | --
+Matrix Multiplication | *
+Array Multiplication| .* 
+Slash | / 
+Array Right Division | ./ 
+Matrix Left Division | \
+Array Left Division | .\
+Matrix Power | ^
+Array Power | .^
+Matrix Transpose | '
+Array Transpose | .'
 
 They can be used with Assignment Operator to compute values as well. Example: 
 ```
