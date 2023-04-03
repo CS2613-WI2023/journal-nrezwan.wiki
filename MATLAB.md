@@ -8,20 +8,19 @@ MATLAB is a high-level programming language for technical computing which integr
 * Scientific and engineering graphics
 * Application development, including Graphical User Interface building
 
-- [ ] *Encapsulation* -> the capability to store related information, whether data or methods, together in an object.
-- [ ] *Aggregation* −> the capability to store one object inside another object.
-- [ ] *Inheritance* −> the capability of a class to rely upon another class (or a number of classes) for some of its properties and methods.
-- [ ] *Polymorphism* −> the capability to write one function or method that works in a variety of different ways.
+MATLAB system consists of five parts. They are: 
+
+- [ ] *MATLAB Language* -> A high-level matrix/array language with control flow statements, functions, data structures, input/output, and object-oriented programming features which allows "programming in the small" to rapidly create quick and dirty throw-away programs, and "programming in the large" to create complete large and complex application programs.
+- [ ] *MATLAB Working Environment* −> the capability to store one object inside another object.
+- [ ] *Handle Graphics* −> the capability of a class to rely upon another class (or a number of classes) for some of its properties and methods.
+- [ ] *MATLAB Mathematical Function Library* −> the capability to write one function or method that works in a variety of different ways.
+- [ ] *MATLAB API* −> the capability to write one function or method that works in a variety of different ways.
 
 
 **References:**
 ----------|
 
-1. [Introduction](https://www.w3schools.com/js/js_intro.asp)
-
-2. [Java Vs. JavaScript](https://blog.hubspot.com/website/java-vs.-javascript#:~:text=Both%20languages%20use%20a%20C,uses%20Java%2Dlike%20naming%20conventions.)
-
-3. [OOP](https://www.tutorialspoint.com/javascript/javascript_objects.htm)
+1. [MATLAB](https://cimss.ssec.wisc.edu/wxwise/class/aos340/spr00/whatismatlab.htm)
 
 # Syntax And Semantics
 Values | Operators | Comments | Data Types | Expressions | Keywords | Identifiers
