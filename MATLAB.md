@@ -151,7 +151,7 @@ MATLAB offers two types of logical operators and functions. They are:
 ### :pick: Bitwise Operators
 Bitwise operators work on bits and perform bit-by-bit operation. The following table shows the bitwise operators available in MATLAB:
 
-Description |    Operator
+Operator |    Function
 --------------- | --------------- 
 bitand(a, b) | Bit-wise AND
 bitcmp(a) | Bit-wise Complement
@@ -165,7 +165,7 @@ swapbytes | Swap byte ordering
 ### :pick: Bitwise Operators
 MATLAB provides various functions for set operations, they are:
 
-Description |    Operator
+Operator |    Function
 --------------- | --------------- 
 intersect(A,B) | Set intersection of two arrays
 intersect(A,B,'rows') | Treats each row of A and each row of B as single entities and returns the rows common to both A and B
@@ -179,177 +179,48 @@ setxor | Sets exclusive OR of two arrays
 union | Sets union of two arrays
 unique | Unique values in array
 
+## :gem: Comments
 
-*Example of `Type Operators`:*
+To add comments to MATLAB code, we can use the percent `%` symbol. Comment lines can appear anywhere in a code file, and we can append comments to the end of a line of code. Example usage is given below:
 
 ```
-var shape = 'circle';
-var size = 3;
-
-typeof shape;       // returns "string"
-typeof size;        // returns "number"
+% This is an example of using a comment.
+x = sum(y)
 ```
-
-- **Bitwise Operators**
-
-Operator    |    Explanation    
---------------- | ---------------
-*&* | AND
-*-* |  NOT 
-*^* | XOR  
- *<<* | Left shift 
- *>>* | Right shift 
- *>>>* | Unsigned Right shift 
-
-JavaScript also uses another bitwise operator called Or `|`.
-
-*Example of `Bitwise operator`:*
+## :gem: Data Types
+MATLAB does not require any type declaration or dimension statements. Whenever MATLAB encounters a new variable name, it creates the variable and allocates appropriate memory space. If the variable already exists, then MATLAB replaces the original content with new content and allocates new storage space, where necessary. Example usage is given below:
 ```
-// Bitwise AND operator example:
-let x = 12; 
-let y = 25; 
-
-console.log(x & y);
-
-Output:- 8
+a = 2
 ```
+### :plunger: Common Data Types
+MATLAB has 15 fundamental Data types. Some of the commonly used Data Types are given below:
 
-## Comments 
+Data Type |    Explanation
+--------------- | --------------- 
+Integer | A whole number which can be of type int8, uint8, int16, unit16, int32, uint32, int64, uint64
+Single | Single precision numerical data
+Double | Double precision numerical data
+Logical | Logical values of 1 or 0, represent true and false respectively 
+Char | Character data
+Cell Array | Array of indexed cells
+Structure | C-like structures, each structure having named fields capable of storing an array of a different dimension and data type
+Function Handle | Pointer to a function
+User Classes | Objects constructed from a user-defined class
+Java Classes | Objects constructed from a Java class
 
-JavaScript comments are used to explain JavaScript code, and to make it more readable. Often codes can be confusing to the reader and the comments help greatly. JavaScript comments can also be used to prevent execution when testing alternative code. They can be of two types:
+### :plunger: Data Type Conversion
+MATLAB provides various functions for converting, a value from one data type to another. Some of the data type conversion functions are given below:
 
-* **Single Line**
-* **Multiple Lines**
-
-**Single line**
-Single-line comments start with `//`. Any text between `//` and the end of the line will be ignored by JavaScript (will not be executed). An example of Single Line Comment usage is given below:
-```
-let x = 5;      // Declare x, give it the value of 5
-```
-
-**Multiple lines**
-Multi-line comments start with `/*` and end with `*/`. Any text between `/*` and `*/` will be ignored by JavaScript. An example of Multiple Lines Comment usage is given below:
-```
-/*
-The code below will change
-the heading with id = "myH"
-and the paragraph with id = "myP"
-in my web page:
-*/
-document.getElementById("myH").innerHTML = "My First Page";
-document.getElementById("myP").innerHTML = "My first paragraph.";
-```
-
-## Data Types
-
-JavaScript has 8 Datatypes. These are:
-1. String
-2. Number
-3. Bigint
-4. Boolean
-5. Undefined
-6. Null
-7. Symbol
-8. Object
-
-The Object Datatype has three types: 
-1. An object
-2. An array
-3. A date
-
-In programming, data types are an important concept. To be able to operate on variables, it is important to have information about the type. Some of the data types with examples are given below:
-
-:o: **String**
-> A string is a series of characters like "Nazmus Rezwan". Strings are written with quotes which can either be single or double quotes. You can use quotes inside a string, as long as they don't match the quotes surrounding the string. Example usage is given below:
-```
-// Single quotes inside double quotes:
-let answer2 = "He is called 'Johnny'";
-
-// Double quotes inside single quotes:
-let answer3 = 'He is called "Johnny"';
-```
-
-:o: **Numbers**
-> JavaScript numbers are stored as decimal numbers which can be written with, or without decimals. Example usage is given below: 
-```
-// With decimals:
-let x1 = 34.00;
-
-// Without decimals:
-let x2 = 34;
-```
-
-:o: **BigInt**
-> JavaScript numbers are stored in a 64-bit floating-point format. JavaScript BigInt is a new datatype introduced in 2020 that can be used to store integer values that are too big to be represented by a normal JavaScript Number. Example usage is given below:
-```
-let x = BigInt("123456789012345678901234567890");
-```
-
-:o: **Exponential Notation**
-> Extra large or extra small numbers can be written with scientific notation. Example usage is given below:
-```
-let y = 123e5;    // 12300000
-let z = 123e-5;   // 0.00123
-```
-
-:o: **Booleans**
-> Booleans can only have two values: true or false. It is similar to java. It is used in conditional methods. Example usage is given below:
-```
-let a = 5;
-let b = 5;
-let c = 6;
-(a == b)       // Returns true
-(b == c)       // Returns false
-```
-
-:o: **Arrays**
-> JavaScript arrays are written with square brackets which are separated by commas. Example usage is given below:
-```
-const cars = ["Saab", "Volvo", "BMW"];
-```
-:gem: **Something Cool & Different in JavaScript**
-
-:white_check_mark: **Dynamics Data Types**
-> JavaScript has dynamic types. So, the same variable can be used to hold different data types. Example usage is given below
-```
-let x;       // Now x is undefined
-x = 5;       // Now x is a Number
-x = "John";  // Now x is a String
-```
-
-## Expressions 
-
-An expression in JavaScript is a combination of values, variables, and operators, which computes a value. The computation is called an evaluation. The expression can contain variable values. They can be of various types like strings, numbers, etc. Example usage is given below: 
-```
-5*10
-x*5
-"Nazmus" + " " + "Rezwan"
-```
-
-## Keywords
-
-JavaScript uses keywords for various actions. For example, the `let` and `var` keyword tells the browser to create variables. Example usage is given below: 
-```
-//Creating variables with let
-let x, y;
-x = 5 + 6;
-y = x * 10;
-
-//Creating variables with var
-var x, y;
-x = 5 + 6;
-y = x * 10;
-```
-
-## Identifiers
-
-Identifiers are JavaScript names. They are used to name variables, keywords, and functions. Rules for the names are the same in most programming languages.
-A JavaScript name must begin with:
-* _A letter (A-Z or a-z)_
-* _A dollar sign ($)_
-* _Or an underscore (_)_
-
-Subsequent characters may be letters, digits, underscores, or dollar signs. Some examples are `await`, `break`, `finally`, `continue` etc.
+Function |    Purpose
+--------------- | --------------- 
+char | Convert to character array
+int2str | Convert integer data to string
+mat2str | Convert matrix to string
+num2str | Convert number to string
+str2double | Convert string to double-precision value
+str2num | Convert string to number
+native2unicode | Convert numeric bytes to Unicode characters
+unicode2native | Convert Unicode characters to numeric bytes
 
 **References:**
 ----------|
