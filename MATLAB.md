@@ -55,11 +55,21 @@ Attr Name        Size        Bytes      Class
 
 Total is 73 elements using 781 bytes     
 ```
-### Literals
 
-Literals can either be numbers with or without decimals or strings which can be single or double quotes. Examples are given below: 
+Some other useful commands in MATLAB are `clear`, Long assignments using `...` and the `format` command. 
+### :mirror: Clear
 
-
+This command either deletes all the variables or the specified variables from the memory. Examples are given below: 
+```
+clear a     % Deletes a, won't display anything
+clear       % Delete all variables
+```
+### :mirror: Long Assignments
+Long assignments can be extended to another line by using an ellipses (...). Example usage is given below:
+```
+s = 1 - 1/2 + 1/3 - 1/4 + 1/5 ...
+      - 1/6 + 1/7 - 1/8 + 1/9;
+```
 
 ### Variables
 
