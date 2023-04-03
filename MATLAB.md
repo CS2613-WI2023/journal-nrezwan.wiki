@@ -129,54 +129,55 @@ Array Power | .^
 Matrix Transpose | '
 Array Transpose | .'
 
-They can be used with Assignment Operator to compute values as well. Example: 
-```
-let x = 10;
-x += 5;
-```
+### :pick: Relational Operators
+Relational operators can work on both scalar and non-scalar data and can work with arrays as well. The following table shows the relational operators available in MATLAB:
 
-Assignment Operators can also be used to add strings which are their concatenation. Numbers can also be added to a string.
-*These example uses '+' add in two ways. In the case of integers, it adds two numbers. In the case of Strings concatenates two multiple strings.*
-```
-let y = "6" + 1;
-let z = "Hello" + 7;
-let s = "How" + " " + "are you?"
-
-Output_1: 61
-Output_2: Hello7
-Output_3: How are you?
-```
-
-JavaScript also uses Comparison Operators for comparison. These are:
 Description |    Operator
 --------------- | --------------- 
 Equal To | ==
-Equal Value & Equal Type | ===
-Not Equal | !=
-Not Equal Value Or Not Equal Type | !== 
+Not Equal | ~=
 Greater Than | > 
 Less Than| < 
 Greater Than Or Equal To | >=
 Less Than or Equal To | <=
-Ternary Operator | ?
 
-JavaScript also uses Logical operators for comparisons. These are:
-Description | Operator
+### :pick: Logical Operators
+MATLAB offers two types of logical operators and functions. They are:
+
+:drop_of_blood: Element-wise: These operators operate on corresponding elements of logical arrays.
+
+:drop_of_blood: Short-circuit: These operators operate on scalar and, logical expressions.
+
+### :pick: Bitwise Operators
+Bitwise operators work on bits and perform bit-by-bit operation. The following table shows the bitwise operators available in MATLAB:
+
+Description |    Operator
 --------------- | --------------- 
-Logical And | &&
-Logical Not | !
+bitand(a, b) | Bit-wise AND
+bitcmp(a) | Bit-wise Complement
+bitget(a,pos) | Get bit at specified position pos
+bitor(a, b) | Bit-wise OR
+bitset(a, pos) | Set bit at specific location pos of a 
+bitshift(a, k) | Bit-wise Shift
+bitxor(a, b) | Bit-wise XOR
+swapbytes | Swap byte ordering
 
-JavaScript also uses another logical operator called Logical Or which is `||`.
+### :pick: Bitwise Operators
+MATLAB provides various functions for set operations, they are:
 
-
-Java Script has **type operators** and **Bitwise Operators**. The **type operators** are given below:
-
-- **Type Operators**
-
-Operator    |    Explanation    
---------------- | ---------------
-typeof | Returns the type of a variable
-instanceof|  Returns true if an object is an instance of an object type
+Description |    Operator
+--------------- | --------------- 
+intersect(A,B) | Set intersection of two arrays
+intersect(A,B,'rows') | Treats each row of A and each row of B as single entities and returns the rows common to both A and B
+ismember(A,B) | Returns an array the same size as A
+ismember(A,B,'rows') | Treats each row of A and each row of B as single entities and returns a vector
+issorted(A) | Returns logical 1 (true) if the elements of A are in sorted order and logical 0 (false) otherwise
+issorted(A, 'rows') | Returns logical 1 (true) if the rows of two-dimensional matrix A is in sorted order, and logical 0 (false) otherwise
+setdiff(A,B) | Sets difference of two arrays
+setdiff(A,B,'rows') | Treats each row of A and each row of B as single entities and returns the rows from A that are not in B
+setxor | Sets exclusive OR of two arrays
+union | Sets union of two arrays
+unique | Unique values in array
 
 
 *Example of `Type Operators`:*
@@ -355,7 +356,7 @@ Subsequent characters may be letters, digits, underscores, or dollar signs. Some
 
 1. [Variables](https://www.tutorialspoint.com/matlab/matlab_variables.htm)
 
-2. [Datatypes](https://www.w3schools.com/js/js_datatypes.asp)
+2. [Operators](https://www.tutorialspoint.com/matlab/matlab_operators.htm)
 
 3. [Variables](https://www.w3schools.com/js/js_variables.asp)
 
