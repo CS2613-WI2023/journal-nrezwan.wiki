@@ -23,33 +23,24 @@ MATLAB system consists of five parts. They are:
 1. [MATLAB](https://cimss.ssec.wisc.edu/wxwise/class/aos340/spr00/whatismatlab.htm)
 
 # Syntax And Semantics
-Values | Operators | Comments | Data Types 
+Variables | Operators | Comments | Data Types 
 ----------|----------|---------|---------|
 
-## :gem: Values
+## :gem: Variables
 
-The JavaScript syntax defines two types of values:
+In MATLAB environment, every variable is an array or matrix which can be assigned in a simple way. Example usage is given below:
+```
+x = 5	       % defining x and initializing it with a value
+x = sqrt(4) 	% defining x and initializing it with an expression
+a = 2; b = 7; c = a * b    % Multiple assignments of variables
+```
 
-* Fixed values 
-* Variable values
-
-Fixed values are called **Literals**.
-
-Variable values are called **Variables**.
-
+Once the variable is entered in the code, the user can refer to it later. Variables must have values before they can be used. When an expression returns a result that is not assigned to any variable, the system assigns it to a variable named `ans`, which can be used later.
 ### Literals
 
 Literals can either be numbers with or without decimals or strings which can be single or double quotes. Examples are given below:
 
-```
-Number Literals:
-10 
-10.5
 
-String Literals:
-'Nazmus Rezwan'
-"Nazmus Rezwan"
-```
 
 ### Variables
 
