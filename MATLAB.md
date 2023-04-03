@@ -406,85 +406,112 @@ Some of the commonly used Matrix Operations available in MATLAB are:
 
 
 # Supported Paradigms
-Functional Programming | Procedural Programming | Object-Oriented Programming
+Functional Programming | Procedural Programming | Object-Oriented Programming | Imperative Programming
 ----------|----------|---------
 
 ### :duck: Functional Programming 
 
-Functional programming is a paradigm of building computer programs using expressions and functions without mutating state and data. By respecting these restrictions, functional programming aims to write code that is clearer to understand and more bug resistant. This is achieved by avoiding using flow-control statements (for, while, break, continue, goto) which make the code harder to follow. Also, functional programming requires us to write pure, deterministic functions which are less likely to be buggy. Some key things to note:
-
-:four_leaf_clover: **First Class Functions**: A Programming language is considered to have First-Class functions support when it has no restrictions/limits on how functions can be created or used. In general, programming languages impose restrictions on the ways in which computational elements can be manipulated. Elements with the fewest restrictions are said to have first-class status. Some of the “rights and privileges’’ of first-class elements:
-
-:flipper: Can be assigned to regular variables
-
-:flipper: Passed as arguments to functions
-
-:flipper: Returned as results of functions
-
-:flipper: Included in any data structures
-
-
-:four_leaf_clover: **Higher Order Functions**: Functions are considered higher-order functions when they take functions as arguments, (like most Array utilities, .map, .filter, .reduce, .every ) and/or return a function as a result (Exactly like make counter).
-
-:four_leaf_clover: **Closure**: A closure is a function returned by a “parent” function and has access to the parent function’s internal state. Like our previous example of making a counter. Example usage is given below:
+Functional programming is a programming paradigm where programs are constructed by applying and composing functions. It is a declarative programming paradigm in which function definitions are trees of expressions that each return a value, rather than a sequence of imperative statements which change the state of the program. In functional programming, functions are treated as first-class citizens, meaning that they can be bound to names (including local identifiers), passed as arguments, and returned from other functions, just as any other data type can. This allows programs to be written in a declarative and composable style, where small functions are combined in a modular manner. Example Usage is given below:
 ```
-const add = (x) => (y) => x + y
-
-const add5  = add(5)  // add5  = (y) => 5 + y
-const add10 = add(10) // add10 = (y) => 10 + y
-
-add5(1) // 6
-add10(1) // 11
+min_and_max = @(x) [min(x), max(x)];
+min_and_max([3 4 1 6 2])
 ```
+
 
 ### :duck: Procedural Programming
 
-Procedural programming is all about writing "procedures". You could kind of translate this with: "Write down the steps your program should execute in order". Example usage is given below:
+Creating software applications typically involves designing the application data and implementing operations performed on that data. Procedural programs pass data to functions, which perform the necessary operations on the data. Object-oriented software encapsulates data and operations in objects that interact with each other via the object's interface. The MATLAB® language enables the user to create programs using both procedural and object-oriented techniques and to use objects and ordinary functions together in your programs. Example usage is given below:
 ```
-const button = document.querySelector('button');
+Step 1
 
-const doSomething = () => {
-  // do something...
-}
+function checkInputs()
+   % actual implementation
+end
+Step 2
 
-button.addEventListener('click', doSomething);
+function results = computeOnFirstArg()
+   % specify syntax only
+end
+Step 3
+
+function transformResults()
+   % actual implementation
+end
+Step 4
+
+function out = checkOutputs()
+   % 
 ```
-In this snippet, we have four steps:
-
-1. Get access to the first <button> element and store it in a constant (button)
-
-2. Define a function doSomething
-
-3. Add an event listener to the button and run doSomething upon a click event
-
-4. Execute any code inside of something
 
 ### :duck: Object Oriented Programming
 
-An Object is a unique entity that contains properties and methods. For example “a car” is a real-life Object, which has some characteristics like color, type, model, and horsepower and performs certain actions like driving. The characteristics of an Object are called Properties in Object-Oriented Programming and the actions are called methods. An Object is an instance of a class. Objects are everywhere in JavaScript, almost every element is an Object whether it is a function, array, or string. Example usage is given below:
+Object-oriented programming is a design approach that enables the user to programmatically define structures called objects that combine data (properties) together with functions that operate on that data (methods). In MATLAB®, we can create objects that model the behavior of devices and systems in the real world. Those objects can then be used as building blocks in applications used to simulate and analyze complex systems. Example usage is given below: 
 ```
-let names = {
-    fname: "Dillion",
-    lname: "Megida"
-}
-console.log(names.fname);
-console.log(names.hasOwnProperty("mname"));
-// Expected Output
-// Dillion
-// false
+   classdef mydate
+   % write a description of the class here.
+       properties
+       % define the properties of the class here, (like fields of a struct)
+           minute = 0;
+           hour;
+           day;
+           month;
+           year;
+       end
+       methods
+       % methods, including the constructor are defined in this block
+           function obj = mydate(minute,hour,day,month,year)
+           % class constructor
+               if(nargin > 0)
+                 obj.minute = minute;
+                 obj.hour   = hour;
+                 obj.day    = day;
+                 obj.month  = month;
+                 obj.year   = year;
+               end
+           end
+           function obj = rollDay(obj,numdays)
+               obj.day = obj.day + numdays;
+           end
+       end
+   end
+```
+
+### :duck: Imperative Programming
+Imperative programming is a paradigm of computer programming where the program describes steps that change the state of the computer. Unlike declarative programming, which describes "what" a program should accomplish, imperative programming explicitly tells the computer "how" to accomplish it. MATLAB is a multi-paradigm programming language it allows the programmer to also use Imperative Programming. Example usage is given below:
+```
+% This section is part of my Q3 of Assignment
+for i = 1:height(testData)
+    testSample = table2array(testData(i, 1:end-1));
+    predictedClass = getKnnClasses(trainData, testSample, k);
+    
+    disp(['Row #: ' num2str(testIdx(i))]);
+    disp(['Predicted: ' char(predictedClass)]);
+    disp(['Actual: ' char(testData{i, end})]);
+    
+    if strcmp(char(predictedClass), char(testData{i, end}))
+        disp('Prediction is correct.');
+        accureatePrediction=accureatePrediction+1;
+    else
+        disp('Prediction is incorrect.');
+    end
+    disp('---------------------------');
+end
 ```
 
 **References:**
 ----------|
 
-1. [Functional Programming](https://www.toptal.com/javascript/functional-programming-javascript#:~:text=JavaScript-,Functional%20programming%20is%20a%20paradigm%20of%20building%20computer%20programs%20using,understand%20and%20more%20bug%20resistant.)
+1. [Functional Programming](https://docs.scala-lang.org/scala3/book/fp-what-is-fp.html)
 
-2. [First Class & Higher Order Functions](https://blog.bitsrc.io/functional-programming-part-1-first-class-functions-791103984dfb)
+2. [Examples of Functional Programming](https://www.mathworks.com/matlabcentral/fileexchange/39735-functional-programming-constructs?s_tid=FX_rc2_behav)
 
-3. [Procedural Programming](https://academind.com/tutorials/functional-vs-oop-vs-procedural)
+3. [Procedural Programming](https://www.mathworks.com/help/matlab/matlab_oop/why-use-object-oriented-design.html)
 
-4. [Object Oriented Programming](https://www.geeksforgeeks.org/introduction-object-oriented-programming-javascript/)
+4. [Object Oriented Programming](https://www.mathworks.com/products/matlab/object-oriented-programming.html)
 
+5. [Object Oriented Programming Example Usage](https://www.cs.ubc.ca/~murphyk/Software/matlabTutorial/html/objectOriented.html)
+
+6. [Imperative Programming](https://www.computerhope.com/jargon/i/imp-programming.htm)
 
 # Under The Hood
 Pros & Cons | Memory Management | Scripting Language
