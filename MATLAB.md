@@ -238,7 +238,7 @@ unicode2native | Convert Unicode characters to numeric bytes
 Functions | Structures | Arrays | Libraries | Matrix
 ----------|----------|---------|---------|---------
 
-### :balance_scale: Functions
+## :balance_scale: Functions
 
 A function is a group of statements that together perform a task. In MATLAB, functions are defined in separate files. The name of the file and of the function should be the same. Functions operate on variables within their own workspace, which is also called the local workspace, separate from the workspace you access at the MATLAB command prompt which is called the base workspace. Functions can take multiple inputs and return multiple outputs. Example usage of the function is given below:
 
@@ -329,8 +329,9 @@ patient = struct
 patient.name = 'John Doe';
 patient.billing = 127;
 patient.test = [79 75 73; 180 178 177.5; 220 210 205]
+```
 
-### :balance_scale: Arrays
+## :balance_scale: Arrays
 All variables of all data types in MATLAB are multidimensional arrays. A vector is a one-dimensional array and a matrix is a two-dimensional array. MATLAB also have some special type of Arrays. They are:
 * :dagger: Zeros -> `zeros()` function creates an array of all zeros
 * :dagger: Ones -> `ones()` function creates an array of all ones
@@ -354,6 +355,40 @@ isrow | Determines whether input is row vector
 isscalar | Determines whether input is scalar
 isvector | Determines whether input is vector
 
+
+## :balance_scale: Libraries
+A block library is a collection of blocks that wecan use in a Simulink® model. Wecan create instances of blocks from built-in Simulink libraries, and we can make custom libraries for instances of blocks that you create. We can access the built-in libraries from the Simulink Library Browser. However, you cannot modify these libraries. Example usage is given below:
+```
+function blkStruct = slblocks
+% This function specifies that the library 'mylib'
+% should appear in the Library Browser with the 
+% name 'My Library'
+
+    Browser.Library = 'mylib';
+    % 'mylib' is the name of the library
+
+    Browser.Name = 'My Library';
+    % 'My Library' is the library name that appears
+    % in the Library Browser
+
+    blkStruct.Browser = Browser;
+```
+
+## :balance_scale: Matrix
+A matrix is a two-dimensional array of numbers. In MATLAB, we create a matrix by entering elements in each row as comma or space delimited numbers and using semicolons to mark the end of each row. Example usage is given below:
+```
+a = [ 1 2 3 4 5; 2 3 4 5 6; 3 4 5 6 7; 4 5 6 7 8]
+```
+Some of the commonly used Matrix Operations available in MATLAB are:
+* :gear: Addition and Subtraction of Matrices
+* :gear: Division of Matrices
+* :gear: Scalar Operations of Matrices
+* :gear: Transpose of a Matrix
+* :gear: Concatenating Matrices
+* :gear: Matrix Multiplication
+* :gear: Determinant of a Matrix
+* :gear: Inverse of a Matrix
+
 **References:**
 ----------|
 
@@ -363,19 +398,11 @@ isvector | Determines whether input is vector
 
 3. [Arrays](https://www.tutorialspoint.com/matlab/matlab_arrays.htm)
 
-4. [Date Object](https://www.tutorialspoint.com/javascript/javascript_date_object.htm)
+4. [Libraries](https://www.mathworks.com/help/simulink/libraries.html)
 
-5. [String Object](https://www.tutorialspoint.com/javascript/javascript_strings_object.htm)
+5. [Adding Libraries](https://www.mathworks.com/help/simulink/ug/adding-libraries-to-the-library-browser.html)
 
-6. [Linked List](https://www.freecodecamp.org/news/implementing-a-linked-list-in-javascript/)
-
-7. [Binary Search Tree](https://medium.com/swlh/binary-search-tree-in-javascript-31cb74d8263b)
-
-8. [JavaScript Libraries](https://kinsta.com/blog/javascript-libraries/)
-
-9. [Anime.js](https://hackr.io/blog/top-javascript-libraries)
-
-10. [Library Introduction](https://www.idtech.com/blog/what-are-libraries-in-coding)
+6. [Matrix](https://www.tutorialspoint.com/matlab/matlab_matrics.htm)
 
 
 # Supported Paradigms
