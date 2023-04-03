@@ -35,10 +35,29 @@ x = sqrt(4) 	% defining x and initializing it with an expression
 a = 2; b = 7; c = a * b    % Multiple assignments of variables
 ```
 
-Once the variable is entered in the code, the user can refer to it later. Variables must have values before they can be used. When an expression returns a result that is not assigned to any variable, the system assigns it to a variable named `ans`, which can be used later. Something different in MATLAB compared to other languages taught in class and is very helpful for the user are the `who` and `whos` command.
+Once the variable is entered in the code, the user can refer to it later. Variables must have values before they can be used. When an expression returns a result that is not assigned to any variable, the system assigns it to a variable named `ans`, which can be used later. Something different in MATLAB compared to other languages taught in class and is very helpful for the user are the `who` and `whos` command. The `who` command displays all the variables that have been used. Example usage is given below:
+```
+who
+Output:
+Your variables are:
+a    ans  b    c   
+```
+The `whos` command also displays all the variables that have been been used but it also displays a little more information about the variables. Example usage is given below:
+```
+whos
+Output:
+Attr Name        Size        Bytes      Class
+==== ====        ====        ====       ===== 
+   a             1x1           8        double
+   ans           1x70         757        cell
+   b             1x1           8        double
+   c             1x1           8        double
+
+Total is 73 elements using 781 bytes     
+```
 ### Literals
 
-Literals can either be numbers with or without decimals or strings which can be single or double quotes. Examples are given below:
+Literals can either be numbers with or without decimals or strings which can be single or double quotes. Examples are given below: 
 
 
 
