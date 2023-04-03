@@ -229,298 +229,139 @@ unicode2native | Convert Unicode characters to numeric bytes
 
 2. [Operators](https://www.tutorialspoint.com/matlab/matlab_operators.htm)
 
-3. [Variables](https://www.w3schools.com/js/js_variables.asp)
+3. [Data Types](https://www.tutorialspoint.com/matlab/matlab_data_types.htm)
 
-3. [Comments](https://www.w3schools.com/js/js_comments.asp)
-
-4. [Operators](https://www.w3schools.com/js/js_operators.asp)
-
-5. [Keywords](https://www.programiz.com/javascript/keywords-identifiers)
+4. [Comments](https://www.mathworks.com/help/matlab/matlab_prog/comments.html)
 
 
 # Data Structures & Libraries
-Functions | Objects | Data Structures | Libraries 
-----------|----------|---------|---------
+Functions | Structures | Arrays | Libraries | Matrix
+----------|----------|---------|---------|---------
 
-### :bell: Functions
+### :balance_scale: Functions
 
-Functions in JavaScript are designed to perform a particular task. It is executed when something calls it. It is defined with the `function` keyword, followed by a `name`, followed by parentheses `()`. Function names can contain letters, digits, underscores, and dollar signs (same rules as variables). The parentheses may include parameter names separated by commas: **(parameter1, parameter2, ...)**. The code to be executed, by the function, is placed inside curly brackets: `{}`. This code is executed when something **invokes** or calls it. The function stops executing when JavaScript reaches a `return` statement. Example usage of the function is given below:
-
-```
-function toCelsius(fahrenheit) {
-  return (5/9) * (fahrenheit-32);
-}
-
-// Calling a function
-console.log(toCelsius(95));
+A function is a group of statements that together perform a task. In MATLAB, functions are defined in separate files. The name of the file and of the function should be the same. Functions operate on variables within their own workspace, which is also called the local workspace, separate from the workspace you access at the MATLAB command prompt which is called the base workspace. Functions can take multiple inputs and return multiple outputs. Example usage of the function is given below:
 
 ```
-Users can use JavaScript functions in a lot of ways. Some of them are given below:
+function max = mymax(n1, n2, n3, n4, n5)
 
-:book: **Function Constructor:**
-
-JavaScript built-in function constructor called `Function()` creates a new function object. This is often used to create more than one object with the same values. Example usage is given below: 
+%This function calculates the maximum of the
+% five numbers given as input
+max =  n1;
+if(n2 > max)
+   max = n2;
+end
+if(n3 > max)
+   max = n3;
+end
+if(n4 > max)
+   max = n4;
+end
+if(n5 > max)
+   max = n5;
+end
 ```
-function Car(name, model) {
-this.name = name;
-this.model = model;
-}
+Functions can be of the following types:
+* Anonymous Functions
+* Nested Functions
+* Primary and Sub-Functions
+* Private Functions
 
-//Car Object called BMW was created.
-var car1 = new Car("BMW",'i8');
-
-//Car Object called Honda was created.
-var car2 = new Car("Honda",'Civic');
-
+### :minidisc: Anonymous Functions
+An anonymous function is like an inline function in traditional programming languages, defined within a single MATLAB statement. It consists of a single MATLAB expression and any number of input and output arguments. Example usage is given below:
 ```
-
-:book: **Function Expression:**
-
-The function can also be used and created by a function expression. The function expression does not need a name and can be stored in a variable. This type of function is known as an Anonymous Function since it does not need a name. Example usage is given below:
-```
-const square = function (number) {
-  return number * number;
-};
-const x = square(4);
-```
-
-:book: **Function Hoisting:**
-
-JavaScript interpreter hoists function declaration to the top of the current scope so calling a function before it has been declared will work. It is important to note that hoisting applies only to variable declarations and function declarations but not to function expressions. Example usage is given below:
-```
-//This will work
-console.log(square(5));
-
-function square(n) {
-  return n * n;
-}
-
-//This will not work
-console.log(square);
-
-const square = function (n) {
-  return n * n;
-};
+power = @(x, n) x.^n;
+result1 = power(7, 3)
+result2 = power(49, 0.5)
+result3 = power(10, -10)
+result4 = power (4.5, 1.5)
 ```
 
-:book: **Self-Invoking Functions:**
-
-A self-invoking expression is invoked automatically, without being called. Function expressions will execute automatically if the expression is followed by `()`. You cannot self-invoke a function declaration and need to add parentheses to indicate it as a function expression. Example usage is given below:
+### :minidisc: Nested Functions
+A function can be defined inside the body of another function and these are called nested functions. A nested function contains any or all of the components of any other function. Nested functions are defined within the scope of another function and they share access to the containing function's workspace. Example usage is given below:
 ```
-(function () {
-  let x = "Hello!!";  // This function will invoke itself
-})();
-```
+function [x1,x2] = quadratic2(a,b,c)
+function disc  % nested function
+d = sqrt(b^2 - 4*a*c);
+end   % end of function disc
 
-### :bell: Objects
-There are 8 data types in JavaScript and 7 of those are **primitive ** because they can only store one type of value. In contrast, objects are used to store keyed collections of various data and more complex entities. Objects are composed of attributes. If an attribute contains a function, it is considered to be a method of the object, otherwise, the attribute is considered a property.
-
-**Object Property**
-
-Object properties can be any of the three primitive data types, or any of the abstract data types, such as another object. Object properties are usually variables that are used internally in the object's methods, but can also be globally visible variables that are used throughout the page. The syntax for adding a property to an object: 
-```
-objectName.objectProperty = propertyValue;
+disc;
+x1 = (-b + d) / (2*a);
+x2 = (-b - d) / (2*a);
+end   % end of function quadratic2
 ```
 
-Example usage is given below:
+### :minidisc: Primary and Sub-Functions
+Any function other than an anonymous function must be defined within a file. Each function file contains a required primary function that appears first and any number of optional sub-functions that comes after the primary function and used by it. Primary functions can be called from outside of the file that defines them, either from command line or from other functions, but sub-functions cannot be called from command line or other functions, outside the function file. Example usage is given below:
+```
+function [x1,x2] = quadratic(a,b,c)
 
-```
-//The following code gets the document title using the "title" property of the document object.
-var str = document.title;
-```
-**Object Method**
+%this function returns the roots of 
+% a quadratic equation.
+% It takes 3 input arguments
+% which are the co-efficients of x2, x and the 
+%constant term
+% It returns the roots
+d = disc(a,b,c); 
+x1 = (-b + d) / (2*a);
+x2 = (-b - d) / (2*a);
+end   % end of quadratic
 
-Methods are the functions that let the object do something or let something be done to it. There is a small difference between a function and a method – a function is a standalone unit of statements and a method is attached to an object and can be referenced by the `this` keyword. Methods are useful for everything from displaying the contents of the object on the screen to performing complex mathematical operations on a group of local properties and parameters. Example usage is given below:
-
-```
-//This is a simple example to show how to use the write() method of the document object to write any content on the document.
-document.write("This is test");
-```
-
-:microphone: Some Different Types of Objects in JavaScript:
-
-:label: **Arrays Object**
-
-The Array object lets you store multiple values in a single variable. It stores a fixed-size sequential collection of elements of the same type. An array is used to store a collection of data, but it is often more useful to think of an array as a collection of variables of the same type. Syntax to create an array object: 
-```
-var fruits = new Array( "apple", "orange", "mango" );
-```
-The Array parameter is a list of strings or integers. When you specify a single numeric parameter with the Array constructor, you specify the initial length of the array. The maximum length allowed for an array is 4,294,967,295. Syntax:
-```
-var fruits = [ "apple", "orange", "mango" ];
+function dis = disc(a,b,c) 
+%function calculates the discriminant
+dis = sqrt(b^2 - 4*a*c);
+end   % end of sub-function
 ```
 
-The list of the properties of Array Object along with their description is given below:
-Property | Description    
---------------- | ---------------
-Constructor | Returns a reference to the array function that created the object
-Index | The property represents the zero-based index of the match in the string
-Input | The property represents the zero-based index of the match in the string
-Length | Reflects the number of elements in an array
-Prototype | The prototype property allows you to add properties and methods to an object
-
-The Array Object also uses a list of methods. They are given below with their description:
-
-Method| Description    
---------------- | ---------------
-concat() | Returns a new array comprised of this array joined with other arrays (s) and/or value(s).
-every() | Returns true if every element in this array satisfies the provided testing function.
-filter() | Creates a new array with all of the elements of this array for which the provided filtering function returns true.
-forEach() | Calls a function for each element in the array.
-indexOf() | Returns the first (least) index of an element within the array equal to the specified value, or -1 if none is found.
-join() | Joins all elements of an array into a string
-lastIndexOf() | Returns the last (greatest) index of an element within the array equal to the specified value, or -1 if none is found
-map() | Creates a new array with the results of calling a provided function on every element in this array
-pop() | Removes the last element from an array and returns that element.
-push() | Adds one or more elements to the end of an array and returns the new length of the array.
-reduce() | Apply a function simultaneously against two values of the array (from left-to-right) as to reduce it to a single value.
-reduceRight() | Apply a function simultaneously against two values of the array (from right-to-left) as to reduce it to a single value.
-reverse() | Reverses the order of the elements of an array -- the first becomes the last, and the last becomes the first.
-shift() | Removes the first element from an array and returns that element.
-slice() | Extracts a section of an array and returns a new array.
-some() | Returns true if at least one element in this array satisfies the provided testing function.
-toSource() | Represents the source code of an object
-sort() | Sorts the elements of an array
-splice() | Adds and/or removes elements from an array
-toString() | Returns a string representing the array and its elements.
-unshift() | Adds one or more elements to the front of an array and returns the new length of the array.
-
-
-:label: **Date Object** 
-
-The Date object is a datatype built into the JavaScript language. Date objects are created with the `new Date( )`. Once a Date object is created, a number of methods allow you to operate on it. Most methods simply allow you to get and set the year, month, day, hour, minute, second, and millisecond fields of the object, using either local time or UTC (universal, or GMT) time. The ECMAScript standard requires the Date object to be able to represent any date and time, to millisecond precision, within 100 million days before or after 1/1/1970. This is a range of plus or minus 273,785 years, so JavaScript can represent the date and time till the year 275755. The following syntax can be used to create a **Date** object with `Date()` constructor.
+### :minidisc: Private Functions
+A private function is a primary function that is visible only to a limited group of other functions. This is normally used to hide the implementation of function or functions it being used. Example usage is given below:
 ```
-new Date( )
-new Date(milliseconds)
-new Date(datestring)
-new Date(year,month,date[,hour,minute,second,millisecond ])
+function dis = disc(a,b,c) 
+%function calculates the discriminant
+dis = sqrt(b^2 - 4*a*c);
+end      % end of sub-function
 ```
 
-The list of the properties of Date Object along with their description is given below:
-Property | Description
---------------- | ---------------
-Constructor | Specifies the function that creates an object's prototype.
-Prototype | The prototype property allows you to add properties and methods to an object.
-
-There are a total of 47 methods that can be used with **Date** object. Some of the methods are given below:
-
-Method| Description    
---------------- | ---------------
-Date() | Returns today's date and time
-getDate() |  Returns the day of the month for the specified date according to local time.
-getDay() |  Returns the day of the week for the specified date according to local time.
-getHours() | Returns the hour on the specified date according to local time.
-getMonth() | Returns the month on the specified date according to local time.
-valueOf() | Returns the primitive value of a Date object.
-Date.parse() | **Static Method** -> Parses a string representation of a date and time and returns the internal millisecond representation of that date.
-Date.UTC() | **Static Method** -> Returns the millisecond representation of the specified UTC date and time.
-toString() | Returns a string representing the specified Date object.
-
-
-:label: **StringObject**
-
-The String object lets you work with a series of characters; it wraps JavaScript's string primitive data type with a number of helper methods. As JavaScript automatically converts between string primitives and String objects, you can call any of the helper methods of the String object on a string primitive. The syntax for creating a `String` object:
+### :balance_scale: Structures 
+A structure array is a data type that groups related data using data containers called fields. Each field can contain any type of data. Access data in a structure using dot notation of the form structName.fieldName. Dot notation is used to create, assign, and access data in structure fields. If the value stored in a field is an array, then we can use array indexing to access elements of the array. When we store multiple structures as a structure array, we can use array indexing and dot notation to access individual structures and their fields. Example usage is given below: 
 ```
-var val = new String(string);
-```
+patient = struct
+patient.name = 'John Doe';
+patient.billing = 127;
+patient.test = [79 75 73; 180 178 177.5; 220 210 205]
 
-The list of the properties of String Object along with their description is given below:
-Property | Description
---------------- | ---------------
-Constructor | Returns a reference to the String function that created the object.
-Length | Returns the length of the string.
-Prototype | The prototype property allows you to add properties and methods to an object.
+### :balance_scale: Arrays
+All variables of all data types in MATLAB are multidimensional arrays. A vector is a one-dimensional array and a matrix is a two-dimensional array. MATLAB also have some special type of Arrays. They are:
+* :dagger: Zeros -> `zeros()` function creates an array of all zeros
+* :dagger: Ones -> `ones()` function creates an array of all ones
+* :dagger: Eye -> `eye()` function creates an identity matrix
+* :dagger: Rand -> `rand()` function creates an array of uniformly distributed random numbers on (0,1) 
+* :dagger: Magic Square -> A magic square is a square that produces the same sum, when its elements are added row-wise, column-wise or diagonally. The `magic()` function creates a magic square array.
+* :dagger: Multidimensional Arrays -> An array having more than two dimensions is called a multidimensional array in MATLAB. Multidimensional arrays in MATLAB are an extension of the normal two-dimensional matrix.
 
-The **String** Object also uses a list of methods. They are given below with their description:
+Using arrays also enables the user to use the Array Functions available in MATLAB. Some of the Array Functions in MATLAB are given below:
 
-Method| Description    
---------------- | ---------------
-charAt() | Returns the character at the specified index.
-charCodeAt() | Returns a number indicating the Unicode value of the character at the given index.
-concat() | Combines the text of two strings and returns a new string.
-indexOf() | Returns the index within the calling String object of the first occurrence of the specified value, or -1 if not found.
-lastIndexOf() | Returns the index within the calling String object of the last occurrence of the specified value, or -1 if not found.
-localeCompare() | Returns a number indicating whether a reference string comes before or after or is the same as the given string in sort order.
-match() | Used to match a regular expression against a string.
-replace() | Used to find a match between a regular expression and a string, and to replace the matched substring with a new substring.
-search() | Executes the search for a match between a regular expression and a specified string.
-slice() | Extracts a section of a string and returns a new string.
-split() | Splits a String object into an array of strings by separating the string into substrings.
-substr() | Returns the characters in a string beginning at the specified location through the specified number of characters.
-substring() | Returns the characters in a string between two indexes into the string.
-toLocaleLowerCase() | The characters within a string are converted to lowercase while respecting the current locale.
-toLocaleUpperCase() | The characters within a string are converted to the upper case while respecting the current locale.
-toLowerCase() | Returns the calling string value converted to lowercase.
-toString() | Returns a string representing the specified object.
-toUpperCase() | Returns the calling string value converted to uppercase.
-valueOf() | Returns the primitive value of the specified object
-
-### :bell: Data Structures
-
-Data Structures are formats in JavaScript that help access the data in more efficient ways and make modifications when required. There is a whole range of data structures in JavaScript and some of them are discussed below:
-
-:gear: **Linked List:**
-
-A linked list is a linear data structure similar to an array. However, unlike arrays, elements are not stored in a particular memory location or index. Rather each element is a separate object that contains a pointer or a link to the next object in that list. Each element (commonly called a node) contains two items: the data stored and a link to the next node. Example usage is given below:
-```
-class ListNode {
-    constructor(data) {
-        this.data = data
-        this.next = null                
-    }
-}
-
-let node1 = new ListNode(2)
-let node2 = new ListNode(5)
-node1.next = node2
-
-let list = new LinkedList(node1)
-```
-
-:gear: **Binary Search Tree:**
-
-A binary search tree, as shown in its name, is an ordered tree data structure. Every parent node has at most two children, every node to the left of a parent node is always less than the parent and every node to the right of the parent node is always greater than the parent. Example usage is given below:
-```
-class Node {
-  constructor(value){
-      this.value = value
-      this.left = null
-      this.right = null
-  }
-}
-
-class BinarySeachTree {
-      constructor(){
-        this.root = null
-      }
-}
-```
-
-### :bell: Libraries 
-
-Libraries in programming languages are collections of prewritten code that users can use to optimize tasks. JavaScript libraries and frameworks make a website and application development easier with wide-ranging features and functionalities. There are a lot of libraries in JavaScript. Some of the libraries are given below:
-
-:whale: **jQuery**
-
-jQuery is a classic JavaScript library that’s fast, light-weight, and feature-rich. It was built in 2006 by John Resig at BarCamp NYC. jQuery is free and open-source software with a license from MIT. It makes things simpler for HTML document manipulation and traversal, animation, event handling, and Ajax.
-
-:whale: **React.js**
-
-React.js, also known as ReactJS or React, is an open-source, front-end JavaScript library. It was created in 2013 by Jordan Walke, who works at Facebook as a software engineer.
-
-:whale: **Anime.js**
-
-One of the best animation libraries that makes staggering follow-through animations so simple, Anime.js is light-weight and comes with a clean yet powerful API. With Anime, timing plays an important role, and you can set various properties of CSS at different timings on the same element, and the element moves smoothly as per the transforms. Anime works with SVG, CSS, HTML, DOM, and JS objects.
-
+Function |    Purpose
+--------------- | --------------- 
+length | Length of vector or largest array dimension
+ndims | Number of array dimensions
+numel | Number of array elements
+size | Array dimensions
+iscolumn | Determines whether input is column vector
+isempty | Determines whether array is empty
+ismatrix | Determines whether input is matrix
+isrow | Determines whether input is row vector
+isscalar | Determines whether input is scalar
+isvector | Determines whether input is vector
 
 **References:**
 ----------|
 
-1. [Functions](https://www.w3schools.com/js/js_function_definition.asp#:~:text=Self%2DInvoking%20Functions&text=A%20self%2Dinvoking%20expression%20is,self%2Dinvoke%20a%20function%20declaration.)
+1. [Functions](https://www.tutorialspoint.com/matlab/matlab_functions.htm)
 
-2. [Objects](https://www.tutorialspoint.com/javascript/javascript_objects.htm)
+2. [Structures](https://www.mathworks.com/help/matlab/matlab_prog/create-a-structure-array.html)
 
-3. [Array Object](https://www.tutorialspoint.com/javascript/javascript_arrays_object.htm#:~:text=The%20Array%20object%20lets%20you,variables%20of%20the%20same%20type.)
+3. [Arrays](https://www.tutorialspoint.com/matlab/matlab_arrays.htm)
 
 4. [Date Object](https://www.tutorialspoint.com/javascript/javascript_date_object.htm)
 
