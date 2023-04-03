@@ -92,16 +92,14 @@ x = 7 + 10/3 + 5 ^ 1.2
 Output:
 x = 17.2319816406394
 ```
-*The example below shows declaring strings and the variables are **Case Sensitive**.*
-```
-let firstname, firstName;
-firstName = "Nazmus";
-firstname = "Rezwan";
-```
+## :gem: Operators
 
-## Operators
-
-JavaScript uses operators to assign values to variables using `=` sign which is also called assignment operator. JavaScript also uses Arithmetic operators to compute values. These are:
+An operator is a symbol that tells the compiler to perform specific mathematical or logical manipulations. MATLAB is designed to operate primarily on whole matrices and arrays. Therefore, operators in MATLAB work both on scalar and non-scalar data. MATLAB allows the following types of elementary operation:
+* :round_pushpin: Arithmetic Operators
+* :round_pushpin: Relational Operators
+* :round_pushpin: Logical Operators
+* :round_pushpin: Bitwise Operations
+* :round_pushpin: Set Operations
 Description |    Operator
 --------------- | --------------- 
 Addition | +
@@ -337,7 +335,7 @@ Subsequent characters may be letters, digits, underscores, or dollar signs. Some
 **References:**
 ----------|
 
-1. [Syntax](https://www.w3schools.com/js/js_syntax.asp)
+1. [Variables](https://www.tutorialspoint.com/matlab/matlab_variables.htm)
 
 2. [Datatypes](https://www.w3schools.com/js/js_datatypes.asp)
 
