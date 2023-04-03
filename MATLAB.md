@@ -514,74 +514,52 @@ end
 6. [Imperative Programming](https://www.computerhope.com/jargon/i/imp-programming.htm)
 
 # Under The Hood
-Pros & Cons | Memory Management | Scripting Language
+Pros & Cons | Memory Management | Interpreted Language
 ----------|----------|---------
 
 ### :butterfly: Pros & Cons
 
-There are a lot of pros and cons of using JavaScript. Some of them are given below:
+There are a lot of pros and cons of using MATLAB. Some of them are given below:
 
 :dragon: **Pros**
 
-* Speed
-* Simplicity
-* Popularity
-* Interoperability
-* Server Load
-* Rich Interface
-* Extended Functionality
-* Versatility
-* Less Overhead
+* Ease of Use
+* Platform Independence
+* Predefined Functions
+* Device-Independent Plotting
+* Graphical User Interface
+* MATLAB Compiler
 
 :dragon: **Cons**
 
-* Client-side Security
-* Browser Support
-* Lack of Debugging Facility
-* Single Inheritance
-* Sluggish Bitwise Function
-* Rendering Stopped
+* Interpreted language
+* Cost
 
 ### :butterfly: Memory Management
 
-Low-level languages like C, have manual memory management primitives such as `malloc()` and `free()`. In contrast, JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (garbage collection). This automaticity is a potential source of confusion: it can give developers the false impression that they don't need to worry about memory management. Some key notes to consider: 
+When we assign a numeric or character array to a variable, MATLAB allocates a contiguous block of memory and stores the array data in that block. MATLAB also stores information about the array data, such as its class and dimensions, in a small, separate block of memory called a header. For most arrays, the memory required to store the header is insignificant. However, there could be some advantage to storing large data sets in a small number of large arrays as opposed to a large number of small arrays. This is because fewer arrays require fewer array headers. Few examples of where Memory Allocation is used in MATLAB are:
 
-:shrimp: **Memory Life Cycle**
+:alembic: Copying Arrays
 
-Regardless of the programming language, the memory life cycle is pretty much always the same:
+:alembic: Function Arguments
 
-* Allocate the memory you need
-* Use the allocated memory (read, write)
-* Release the allocated memory when it is not needed anymore
-* The second part is explicit in all languages. The first and last parts are explicit in low-level languages but are mostly implicit in high-level languages like JavaScript.
+:alembic: Numeric Arrays
 
-:baby_bottle: **Value Initialization**: In order to not bother the programmer with allocations, JavaScript will automatically allocate memory when values are initially declared.
-
-:baby_bottle: **Function Calls**: Some function calls result in object allocation.
-
-:baby_bottle: **Function Calls**: Using values basically means reading and writing in allocated memory. This can be done by reading or writing the value of a variable or an object property or even passing an argument to a function.
+:alembic: Structure and Cell Arrays
 
 
-:shrimp: **Release Memory**
+### :butterfly: Imperative Language
 
-The majority of memory management issues occur at this phase. The most difficult aspect of this stage is determining when the allocated memory is no longer needed. Low-level languages require the developer to manually determine at which point in the program the allocated memory is no longer needed and to release it. Some high-level languages, such as JavaScript, utilize a form of automatic memory management known as garbage collection (GC). The purpose of a garbage collector is to monitor memory allocation and determine when a block of allocated memory is no longer needed and reclaim it. This automatic process is an approximation since the general problem of determining whether or not a specific piece of memory is still needed is undecidable.
-
-:shrimp: **Garbage Collection**
-
-As stated above, the general problem of automatically finding whether some memory "is not needed anymore" is undecidable. As a consequence, garbage collectors implement a restriction of a solution to the general problem. This section will explain the concepts that are necessary for understanding the main garbage collection algorithms and their respective limitations.
-
-### :butterfly: Scripting Language
-
-A scripting language is a programming language that is interpreted. It is translated into machine code when the code is run, rather than beforehand. Scripting languages are often used for short scripts over full computer programs. JavaScript, Python, and Ruby are all examples of scripting languages. All scripting languages are programming languages, but not all programming languages are scripting languages. Scripting languages, in essence, are a series of commands that are able to be executed without the need for compiling. Scripting languages employ a sophisticated technique to bring codes to a runtime environment. They use a program known as an interpreter to translate commands and are directly interpreted from source code, not requiring a compilation step. Other programming languages might need a compiler for the purpose of translating commands into machine code before they are able to execute those commands. In key ways, scripting languages are created for specific runtime environments and they are able to automate some level of code implementation. Scripting languages are pretty much modernizations of a system that previously made use of compilers to interpret inputs. There are two types of scripting languages. Server-side scripting language and client-side scripting language.
+MATLAB is an interpreted language, as soon as you type a MATLAB command on the MATLAB’s command-line and press enter, the MATLAB interpreter executes the statement. MATLAB programs can also be compiled using MATLAB Compiler, to create standalone applications to be executed later when desired. A programming-language implementation is a system for executing computer programs.
 
 **References:**
 ----------|
 
-1. [Pros & Cons](https://data-flair.training/blogs/advantages-disadvantages-javascript/)
+1. [Pros & Cons](https://www.javatpoint.com/advantages-and-disadvantages-of-matlab)
 2. [Memory Management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_Management)
-3. [Scripting Language](https://www.engati.com/glossary/scripting-language#:~:text=A%20scripting%20language%20is%20a,all%20examples%20of%20scripting%20languages.)
+3. [Imperative Language](https://www.cdslab.org/matlab/notes/preliminary-foundations/matlab-for-beginners/index.html#:~:text=MATLAB%20is%20an%20interpreted%20language%2C%20meaning%20that%2C%20as%20soon%20as,be%20executed%20later%20when%20desired.)
 
 
 # Conclusion
 
-JavaScript is a high-level, dynamically typed, interpreted programming language that is widely used in web development to create interactive and dynamic web pages. It is an essential tool for front-end web development and is supported by all major browsers. JavaScript can also be used on the server side using technologies such as Node.js, making it a versatile language that can be used for both client-side and server-side programming. Additionally, JavaScript has a large and active community of developers who create and maintain a plethora of libraries and frameworks that simplify and streamline the development process. Overall, JavaScript is an important language that every web developer should learn
+To sum up, MATLAB is a strong and adaptable piece of software that has proven to be essential in a wide range of industries. It is a great option for data analysis, visualization, and modelling due to its comprehensive mathematical and analytical capabilities, user-friendly interface, and large community support. MATLAB can assist you, whether you're a researcher, engineer, or student, in resolving challenging issues and drawing insightful conclusions from your data.
