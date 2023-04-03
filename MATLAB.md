@@ -407,7 +407,7 @@ Some of the commonly used Matrix Operations available in MATLAB are:
 
 # Supported Paradigms
 Functional Programming | Procedural Programming | Object-Oriented Programming | Imperative Programming
-----------|----------|---------
+----------|----------|---------|---------
 
 ### :duck: Functional Programming 
 
