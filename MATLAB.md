@@ -26,7 +26,7 @@ MATLAB system consists of five parts. They are:
 Values | Operators | Comments | Data Types 
 ----------|----------|---------|---------|
 
-## Values
+## :gem: Values
 
 The JavaScript syntax defines two types of values:
 
