@@ -71,14 +71,26 @@ s = 1 - 1/2 + 1/3 - 1/4 + 1/5 ...
       - 1/6 + 1/7 - 1/8 + 1/9;
 ```
 
-### Variables
+### :mirror: Format
 
-Variables are used to store values. JavaScript uses the keywords `var`, `let`, and `const` to declare variables. In order to assign values, we simply use `=` sign. It is important to note that JavaScript identifiers are **case sensitive**. So `firstname` & `firstName` are two different variables. Examples of declaring and assigning variables are given below:
+By default, MATLAB displays numbers with four decimal place values. This is known as short format. However, for more precision, the `format` commands needs to be used. Example usage is given below:
 
 ```
-var x, y;
-x = 5;
-y = 6;
+format short
+x = 7 + 10/3 + 5 ^ 1.2
+Output:
+x = 17.232
+
+format bank
+daily_wage = 177.45;
+weekly_wage = daily_wage * 6
+Output:
+weekly_wage = 1064.70
+
+format long
+x = 7 + 10/3 + 5 ^ 1.2
+Output:
+x = 17.2319816406394
 ```
 *The example below shows declaring strings and the variables are **Case Sensitive**.*
 ```
