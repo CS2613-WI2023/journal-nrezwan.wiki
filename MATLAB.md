@@ -1,6 +1,12 @@
 # Introduction
 
-JavaScript is a high-level, interpreted programming language that is commonly used for web development. It can interact with CSS and HTML to add dynamic behavior to web pages. There are also more advanced server-side versions of JavaScript such as Node.js, which allow you to add more functionality to a website. JavaScript and Java are similar in some ways like the syntax but fundamentally different in some others like concept and design. JavaScript was invented by Brendan Eich in 1995 and became an ECMA standard in 1997. ECMA-262 is the official name of the standard. ECMAScript is the official name of the language. JavaScript is an Object Oriented Programming (OOP) language. A programming language can be called *object-oriented* if it provides four basic capabilities: 
+MATLAB is a high-level programming language for technical computing which integrates computation, visualization, and programming in an easy-to-use environment where problems and solutions are expressed in familiar mathematical notation. It was developed by MathWorks and the typical usage of MATLAB includes 
+* Math and computation:
+* Algorithm development
+* Modeling, simulation, and prototyping
+* Data analysis, exploration, and visualization
+* Scientific and engineering graphics
+* Application development, including Graphical User Interface building
 
 - [ ] *Encapsulation* -> the capability to store related information, whether data or methods, together in an object.
 - [ ] *Aggregation* −> the capability to store one object inside another object.
